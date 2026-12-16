@@ -1,0 +1,122 @@
+---
+/** The low-risk way in: one team, a few weeks, your own numbers. */
+import CubeField from './CubeField.astro';
+import Icon from './Icon.astro';
+import { site } from '../site';
+
+const steps = [
+  { title: 'A conversation', text: 'You tell us how your team uses AI today. We show you what ClarAI would change.' },
+  { title: 'A few weeks of daily work', text: 'One team uses ClarAI alongside the AI tools it already has.' },
+  { title: 'Your decision', text: 'You look at your own figures and your team’s feedback, and decide what’s next.' },
+];
+---
+
+<section class="start" id="contact">
+  <div class="container start-inner">
+    <h2 class="start-title reveal">Start with one team.</h2>
+    <ol class="steps reveal-stagger">
+      {
+        steps.map((s, i) => (
+          <li>
+            <span class="num" aria-hidden="true">{i + 1}</span>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+    <div class="start-actions reveal">
+      <a class="btn btn--dark" href={site.demoUrl} target="_blank" rel="noopener">
+        <Icon name="calendar" size={16} />
+        Book a demo
+      </a>
+      <a class="btn btn--line" href={site.pilotUrl} target="_blank" rel="noopener">
+        Apply for the pilot
+        <Icon name="arrow-right" size={16} class="arrow" />
+      </a>
+      <p>We’re working with a small number of pilot teams.</p>
+    </div>
+  </div>
+  <div class="start-field"><CubeField mode="one" /></div>
+</section>
+
+<style>
+  .start {
+    position: relative;
+    padding-top: var(--section-y);
+    background: var(--mint-2);
+    color: var(--bg-dark);
+    overflow: hidden;
+  }
+  .start-inner {
+    position: relative;
+    z-index: 1;
+  }
+  .start-title {
+    font-size: clamp(52px, 10.6vw, 154px);
+    font-weight: 640;
+    line-height: 0.9;
+    letter-spacing: -0.062em;
+    color: inherit;
+  }
+  .steps {
+    display: grid;
+    gap: 28px;
+    margin-top: clamp(40px, 5vw, 72px);
+  }
+  .num {
+    font-size: 17px;
+    font-weight: 560;
+  }
+  .steps h3 {
+    margin-top: 6px;
+    font-size: clamp(21px, 2vw, 27px);
+    font-weight: 590;
+    line-height: 1.2;
+    letter-spacing: -0.032em;
+    color: inherit;
+  }
+  .steps p {
+    max-width: 24em;
+    margin-top: 8px;
+    font-size: 17px;
+    line-height: 1.5;
+    color: #24403b;
+    text-wrap: pretty;
+  }
+  .start-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 44px;
+  }
+  .start-actions p {
+    margin-left: 8px;
+    font-size: 15px;
+    color: #24403b;
+  }
+  .btn--line {
+    --btn-bg: transparent;
+    --btn-fg: var(--bg-dark);
+    --btn-border: rgba(10, 20, 18, 0.35);
+  }
+  .btn--line:hover {
+    --btn-bg: rgba(255, 255, 255, 0.5);
+    --btn-border: var(--bg-dark);
+  }
+  .start-field {
+    height: clamp(260px, 32vw, 460px);
+    margin-top: 12px; /* the tallest cubes end just below the buttons */
+  }
+  @media (min-width: 800px) {
+    .steps {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 48px;
+    }
+    .steps li {
+      padding-top: 18px;
+      border-top: 2px solid var(--bg-dark);
+    }
+  }
+</style>

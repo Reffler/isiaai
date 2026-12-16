@@ -1,0 +1,1176 @@
+---
+/**
+ * A faithful, crisp HTML recreation of the ClarAI desktop app (History view).
+ * Decorative: hidden from assistive tech, described by the figcaption.
+ */
+import Icon from './Icon.astro';
+import CubeMark from './CubeMark.astro';
+
+const sideNav = [
+  { icon: 'dashboard', label: 'Dashboard' },
+  { icon: 'history', label: 'History', active: true },
+  { icon: 'library', label: 'Prompt library' },
+  { icon: 'files', label: 'Files' },
+  { icon: 'message', label: 'Coaching' },
+  { icon: 'fingerprint', label: 'Verify' },
+] as const;
+
+const conversations = [
+  { title: 'A clearer project update', provider: 'Claude', count: 2, when: '10. 11. 09:20' },
+  { title: 'Document summary', provider: 'Copilot', count: 1, when: '9. 11. 09:24' },
+  { title: 'Team meeting agenda', provider: 'ChatGPT', count: 1, when: '8. 11. 09:28' },
+  { title: 'Proofreading a short note', provider: 'Claude', count: 2, when: '7. 11. 09:36' },
+  { title: 'Comparing two drafts', provider: 'Copilot', count: 1, when: '6. 11. 09:40' },
+  { title: 'Preparing a review checklist', provider: 'ChatGPT', count: 1, when: '5. 11. 09:44' },
+];
+---
+
+<figure class="app-figure">
+  <figcaption class="sr-only">
+    The ClarAI desktop app, History view: captured prompts grouped by conversation, with the selected prompt’s
+    full text, provider, timestamp and fingerprint.
+  </figcaption>
+
+  <div class="app" aria-hidden="true" data-app-demo>
+    <div class="app-bar">
+      <span class="app-dots"><i></i><i></i><i></i></span>
+      <span class="app-bar-title">ClarAI</span>
+      <span class="app-dots app-dots--ghost"><i></i><i></i><i></i></span>
+    </div>
+
+    <div class="app-body">
+      <!-- Sidebar -->
+      <aside class="app-side">
+        <div class="app-brand">
+          <span class="app-icon"><CubeMark size={20} /></span>
+          <span class="app-brand-text">
+            <b>ClarAI</b>
+            <small>Local prompt capture</small>
+          </span>
+        </div>
+        <ul class="side-nav">
+          {
+            sideNav.map((item) => (
+              <li class:list={['side-item', { 'is-active': 'active' in item && item.active }]}>
+                <Icon name={item.icon} size={16} />
+                {item.label}
+              </li>
+            ))
+          }
+        </ul>
+        <div class="side-foot">
+          <div class="side-item">
+            <Icon name="sliders" size={16} />
+            Settings
+          </div>
+          <div class="side-sep"></div>
+          <div class="capture-status"><span class="live-dot"></span>Capture running</div>
+          <div class="capture-btn">Stop capture</div>
+          <div class="side-note"><Icon name="lock" size={13} />Prompts only, never replies</div>
+        </div>
+      </aside>
+
+      <!-- List -->
+      <section class="app-list">
+        <header class="list-head">
+          <div>
+            <h4>History</h4>
+            <p>8 conversations · 11 prompts</p>
+          </div>
+          <span class="ui-btn" data-demo="export"><Icon name="download" size={15} />Export</span>
+        </header>
+        <div class="list-tools">
+          <span class="ui-input"><Icon name="search" size={15} />Search prompts</span>
+          <span class="ui-select" data-demo="select">
+            <span data-select-label>All providers</span><Icon name="chevron-down" size={14} />
+            <span class="ui-menu" data-menu>
+              <span class="ui-option is-current" data-demo="opt-all">All providers</span>
+              <span class="ui-option" data-demo="opt-chatgpt">ChatGPT</span>
+              <span class="ui-option" data-demo="opt-claude">Claude</span>
+              <span class="ui-option" data-demo="opt-copilot">Copilot</span>
+            </span>
+          </span>
+        </div>
+        <div class="list-select"><span class="ui-check"></span>Select all</div>
+
+        <ul class="convos">
+          <li class="convo convo--new" data-provider="Claude">
+            <div class="convo-inner">
+              <Icon name="chevron-right" size={15} class="convo-chev" />
+              <div>
+                <p class="convo-title">Customer reply draft <span class="new-tag">New</span></p>
+                <p class="convo-meta">Claude · 1 prompt · just now</p>
+              </div>
+            </div>
+          </li>
+          <li class="convo is-open" data-provider="ChatGPT">
+            <div class="convo-inner">
+              <Icon name="chevron-down" size={15} class="convo-chev" />
+              <div>
+                <p class="convo-title">Weekly meeting notes</p>
+                <p class="convo-meta">ChatGPT · 2 prompts · 11. 11. 08:56</p>
+              </div>
+            </div>
+            <ul class="prompts">
+              <li class="prompt is-selected" data-demo="prompt-1">
+                <span class="ui-check"></span>
+                <div>
+                  <p>Turn these meeting notes into three short action items. Keep the owner and due date next to each item.</p>
+                  <small>11. 11. 08:55</small>
+                </div>
+              </li>
+              <li class="prompt" data-demo="prompt-2">
+                <span class="ui-check"></span>
+                <div>
+                  <p>Make the action items shorter and put them in a simple table.</p>
+                  <small>11. 11. 08:56</small>
+                </div>
+              </li>
+            </ul>
+          </li>
+          {
+            conversations.map((c) => (
+              <li class="convo" data-provider={c.provider}>
+                <div class="convo-inner">
+                  <Icon name="chevron-right" size={15} class="convo-chev" />
+                  <div>
+                    <p class="convo-title">{c.title}</p>
+                    <p class="convo-meta">
+                      {c.provider} · {c.count} {c.count === 1 ? 'prompt' : 'prompts'} · {c.when}
+                    </p>
+                  </div>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <!-- Detail -->
+      <section class="app-detail">
+        <h4 class="detail-title">Weekly meeting notes</h4>
+        <p class="detail-meta">
+          <span data-detail="pos">Prompt 1 of 2</span><span>ChatGPT</span><span data-detail="time">11. 11. 2026 08:55</span><span data-detail="chars">102 characters</span>
+        </p>
+        <div class="fp-row">
+          <span class="fp-chip" data-demo="fp"><Icon name="fingerprint" size={15} /><span class="mono" data-detail="fp">f643f632a60d</span></span>
+          <span class="fp-ok"><Icon name="circle-check" size={14} />Verified</span>
+        </div>
+        <div class="detail-actions">
+          <span class="ui-btn"><Icon name="copy" size={15} />Copy text</span>
+          <span class="ui-btn" data-demo="coach"><Icon name="message" size={15} />Coach</span>
+          <span class="ui-btn" data-demo="save"><Icon name="library" size={15} />Save to library</span>
+          <span class="ui-btn ui-btn--danger"><Icon name="trash" size={15} />Delete</span>
+        </div>
+        <div class="detail-sep"></div>
+        <p class="detail-text" data-detail="text">
+          Turn these meeting notes into three short action items. Keep the owner and due date next to each item.
+        </p>
+        <div class="coach-panel" data-coach>
+          <div>
+            <p class="coach-head"><Icon name="lightbulb" size={15} />Coaching</p>
+            <ul class="coach-list">
+              <li>Name the columns you want, e.g. Task, Owner, Due date.</li>
+              <li>Say how short “shorter” is: five words per item.</li>
+            </ul>
+            <p class="coach-suggest">
+              <span>Suggested</span>
+              Shorten each action item to five words and show them in a table with the columns Task, Owner and Due date.
+            </p>
+          </div>
+        </div>
+        <p class="detail-tech"><Icon name="chevron-right" size={15} />Technical details</p>
+      </section>
+    </div>
+
+    <div class="app-toast" data-toast><Icon name="circle-check" size={16} /><span data-toast-text>Saved to library</span></div>
+
+    <div class="demo-cursor" data-cursor>
+      <svg class="demo-arrow" width="22" height="22" viewBox="0 0 24 24">
+        <path d="M4.5 2.8 L4.5 19.2 L8.9 15.3 L11.8 21.6 L14.6 20.3 L11.8 14.2 L17.9 14.2 Z" fill="#1d1d1f" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"></path>
+      </svg>
+      <span class="demo-label" data-cursor-label></span>
+    </div>
+  </div>
+</figure>
+
+<style>
+  .app-figure {
+    position: relative;
+  }
+  .app {
+    --app-side: #f5f5f7;
+    --app-line: #e5e5ea;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: var(--shadow-window);
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--text);
+    text-align: left;
+    user-select: none;
+  }
+
+  /* Title bar */
+  .app-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 38px;
+    padding: 0 14px;
+    border-bottom: 1px solid var(--app-line);
+    background: #fafafc;
+  }
+  .app-dots {
+    display: flex;
+    gap: 7px;
+  }
+  .app-dots i {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #d9d9de;
+  }
+  .app-dots--ghost {
+    visibility: hidden;
+  }
+  .app-bar-title {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-3);
+  }
+
+  .app-body {
+    display: grid;
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+
+  /* Sidebar */
+  .app-side {
+    display: none;
+    flex-direction: column;
+    gap: 18px;
+    padding: 16px 12px 14px;
+    background: var(--app-side);
+    border-right: 1px solid var(--app-line);
+  }
+  .app-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 2px 6px 6px;
+  }
+  .app-icon {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: #0b2a27;
+  }
+  .app-brand-text {
+    display: grid;
+    line-height: 1.25;
+  }
+  .app-brand-text b {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .app-brand-text small {
+    font-size: 11.5px;
+    color: var(--text-2);
+  }
+  .side-nav {
+    display: grid;
+    gap: 2px;
+  }
+  .side-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 32px;
+    padding: 0 10px;
+    border-radius: 7px;
+    color: #3a3a3c;
+    font-size: 13.5px;
+  }
+  .side-item :global(svg) {
+    color: #6e6e73;
+  }
+  .side-item.is-active {
+    background: #e8e8ed;
+    font-weight: 550;
+    color: var(--text);
+  }
+  .side-item.is-active :global(svg) {
+    color: var(--text);
+  }
+  .side-foot {
+    display: grid;
+    gap: 10px;
+    margin-top: auto;
+  }
+  .side-sep {
+    height: 1px;
+    background: var(--app-line);
+    margin: 0 4px;
+  }
+  .capture-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 10px;
+    font-size: 13px;
+    font-weight: 550;
+  }
+  .live-dot {
+    position: relative;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent-bright);
+    box-shadow: 0 0 0 0 rgba(45, 212, 191, 0.5);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .live-dot {
+      animation: pulse 2.2s ease-out infinite;
+    }
+  }
+  @keyframes pulse {
+    0% {
+      box-shadow: 0 0 0 0 rgba(45, 212, 191, 0.55);
+    }
+    70%,
+    100% {
+      box-shadow: 0 0 0 7px rgba(45, 212, 191, 0);
+    }
+  }
+  .capture-btn {
+    display: grid;
+    place-items: center;
+    height: 34px;
+    margin: 0 2px;
+    border-radius: 8px;
+    background: var(--accent);
+    color: #fff;
+    font-weight: 550;
+    font-size: 13px;
+  }
+  .side-note {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 8px;
+    font-size: 11.5px;
+    color: var(--text-3);
+  }
+
+  /* List */
+  .app-list {
+    padding: 18px 16px 0;
+    min-width: 0;
+    overflow: hidden;
+  }
+  .list-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .list-head h4 {
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+  .list-head p {
+    margin-top: 2px;
+    color: var(--text-2);
+    font-size: 12.5px;
+  }
+  .ui-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 30px;
+    padding: 0 11px;
+    border-radius: 7px;
+    background: #f0f0f3;
+    font-size: 12.5px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .ui-btn--danger {
+    background: var(--danger-soft);
+    color: var(--danger);
+  }
+  .list-tools {
+    display: flex;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .ui-input,
+  .ui-select {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 32px;
+    padding: 0 10px;
+    border: 1px solid var(--app-line);
+    border-radius: 8px;
+    color: var(--text-3);
+    font-size: 12.5px;
+    white-space: nowrap;
+  }
+  .ui-input {
+    flex: 1;
+    min-width: 0;
+  }
+  .ui-select {
+    display: none;
+    justify-content: space-between;
+    gap: 18px;
+    color: var(--text);
+  }
+  .list-select {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 2px;
+    border-bottom: 1px solid var(--app-line);
+    font-size: 13px;
+  }
+  .ui-check {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    border: 1px solid var(--border-strong);
+    border-radius: 4px;
+    background: #fff;
+  }
+
+  .convos {
+    padding: 6px 0;
+  }
+  .convo-inner {
+    display: flex;
+    gap: 10px;
+    padding: 8px 4px;
+  }
+  .convo-inner :global(.convo-chev) {
+    flex: none;
+    margin-top: 2px;
+    color: var(--text-3);
+  }
+  .convo-title {
+    font-weight: 550;
+    font-size: 13.5px;
+    letter-spacing: -0.005em;
+  }
+  .convo-meta {
+    font-size: 11.5px;
+    color: var(--text-2);
+  }
+  .prompts {
+    display: grid;
+    gap: 2px;
+    padding: 0 0 4px;
+  }
+  .prompt {
+    display: flex;
+    gap: 10px;
+    padding: 8px 8px;
+    border-radius: 8px;
+  }
+  .prompt p {
+    font-size: 12.5px;
+    line-height: 1.4;
+  }
+  .prompt small {
+    font-size: 11px;
+    color: var(--text-2);
+  }
+  .prompt.is-selected {
+    background: var(--accent-soft);
+  }
+  .new-tag {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 10.5px;
+    font-weight: 600;
+    vertical-align: 1px;
+  }
+  .convo--new {
+    display: grid;
+    grid-template-rows: 1fr;
+  }
+  .convo--new > .convo-inner {
+    overflow: hidden;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js) .convo--new {
+      animation: row-in 0.6s var(--ease) 1.6s both;
+    }
+    :global(.js) .convo--new > .convo-inner {
+      animation: fade-in 0.5s ease 1.9s both;
+    }
+  }
+  @keyframes row-in {
+    from {
+      grid-template-rows: 0fr;
+    }
+    to {
+      grid-template-rows: 1fr;
+    }
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      background: transparent;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  /* Detail */
+  .app-detail {
+    display: none;
+    padding: 22px 22px 24px;
+    border-left: 1px solid var(--app-line);
+    min-width: 0;
+  }
+  .detail-title {
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .detail-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    margin-top: 6px;
+    font-size: 12px;
+    color: var(--text-2);
+  }
+  .fp-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .fp-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 26px;
+    padding: 0 9px 0 7px;
+    border-radius: 6px;
+    background: #f0f0f3;
+    color: #3a3a3c;
+    font-size: 12px;
+  }
+  .fp-ok {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 550;
+  }
+  .detail-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 16px;
+  }
+  .detail-actions .ui-btn {
+    gap: 5px;
+    padding: 0 9px;
+    font-size: 12px;
+  }
+  .detail-sep {
+    height: 1px;
+    margin: 20px -22px 18px;
+    background: var(--app-line);
+  }
+  .detail-text {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #1d1d1f;
+    text-wrap: pretty;
+  }
+  .detail-tech {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 18px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #3a3a3c;
+  }
+
+  /* ---------- Guided demo (cursor tour) ---------- */
+  .ui-btn,
+  .ui-select,
+  .prompt,
+  .fp-chip,
+  .ui-option {
+    transition:
+      background-color 0.35s ease,
+      border-color 0.35s ease,
+      box-shadow 0.35s ease,
+      color 0.35s ease,
+      transform 0.25s ease;
+  }
+  .ui-btn.is-hover {
+    background: #e6e6eb;
+  }
+  .ui-btn.is-press,
+  .ui-select.is-press,
+  .prompt.is-press {
+    transform: scale(0.985);
+  }
+  .ui-select {
+    position: relative;
+  }
+  .ui-select.is-hover,
+  .ui-select.is-open {
+    border-color: var(--border-strong);
+    background: #fafafc;
+  }
+  .prompt.is-hover:not(.is-selected) {
+    background: #f5f5f7;
+  }
+  .fp-chip.is-hover {
+    box-shadow: 0 0 0 2px var(--accent-line);
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .ui-menu {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    z-index: 5;
+    display: grid;
+    min-width: 160px;
+    padding: 5px;
+    border: 1px solid var(--app-line);
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.18);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-4px) scale(0.98);
+    transform-origin: top right;
+    transition:
+      opacity 0.2s ease,
+      transform 0.25s var(--ease),
+      visibility 0.2s;
+  }
+  .ui-select.is-open .ui-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+  .ui-option {
+    padding: 7px 10px;
+    border-radius: 6px;
+    color: var(--text);
+  }
+  .ui-option.is-hover {
+    background: #f0f0f3;
+  }
+  .ui-option.is-current {
+    font-weight: 550;
+  }
+  .convo {
+    transition: opacity 0.35s ease;
+  }
+  .convo.is-dim {
+    opacity: 0.28;
+  }
+  .detail-text,
+  .detail-meta,
+  .fp-row {
+    transition: opacity 0.25s ease;
+  }
+  .app-detail.is-swapping .detail-text,
+  .app-detail.is-swapping .detail-meta,
+  .app-detail.is-swapping .fp-row {
+    opacity: 0;
+  }
+
+  .coach-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows 0.45s var(--ease),
+      opacity 0.35s ease,
+      margin 0.45s var(--ease);
+  }
+  .coach-panel > div {
+    overflow: hidden;
+  }
+  .coach-panel.is-open {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    margin-top: 16px;
+  }
+  .coach-head {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+  .coach-list {
+    display: grid;
+    gap: 4px;
+    margin-top: 8px;
+    padding-left: 16px;
+    list-style: disc;
+    font-size: 12.5px;
+    color: var(--text-2);
+  }
+  .coach-suggest {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border: 1px solid var(--accent-line);
+    border-radius: 8px;
+    background: var(--accent-soft);
+    font-size: 12.5px;
+    line-height: 1.5;
+  }
+  .coach-suggest span {
+    display: block;
+    margin-bottom: 2px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .app-toast {
+    position: absolute;
+    left: 50%;
+    bottom: 18px;
+    z-index: 15;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 14px;
+    border-radius: 10px;
+    background: var(--text);
+    color: #fff;
+    font-size: 12.5px;
+    font-weight: 500;
+    box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.35);
+    opacity: 0;
+    transform: translate(-50%, 10px);
+    transition:
+      opacity 0.3s ease,
+      transform 0.4s var(--ease);
+    pointer-events: none;
+  }
+  .app-toast :global(svg) {
+    color: var(--accent-bright);
+  }
+  .app-toast.is-shown {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+
+  .demo-cursor {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 20;
+    pointer-events: none;
+    opacity: 0;
+    transform: translate(var(--x, 50%), var(--y, 300px));
+    transition:
+      transform var(--dur, 1.2s) cubic-bezier(0.37, 0, 0.18, 1),
+      opacity 0.6s ease;
+    will-change: transform;
+  }
+  .demo-cursor.is-on {
+    opacity: 1;
+  }
+  .demo-arrow {
+    display: block;
+    margin: -3px 0 0 -4px;
+    filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.25));
+    transform-origin: 4px 3px;
+    transition: transform 0.2s ease;
+  }
+  .demo-cursor.is-press .demo-arrow {
+    transform: scale(0.9);
+  }
+  .demo-label {
+    position: absolute;
+    top: 20px;
+    left: 14px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 550;
+    white-space: nowrap;
+    box-shadow: 0 6px 16px -4px rgba(0, 122, 109, 0.45);
+    opacity: 0;
+    transform: translateY(-4px) scale(0.96);
+    transform-origin: top left;
+    transition:
+      opacity 0.45s ease,
+      transform 0.55s var(--ease);
+  }
+  .demo-label.is-shown {
+    opacity: 1;
+    transform: none;
+  }
+  .demo-cursor.is-flip .demo-label {
+    left: auto;
+    right: 8px;
+    transform-origin: top right;
+  }
+  .demo-ripple {
+    position: absolute;
+    z-index: 19;
+    width: 34px;
+    height: 34px;
+    margin: -17px 0 0 -17px;
+    border-radius: 50%;
+    background: rgba(0, 122, 109, 0.12);
+    pointer-events: none;
+    animation: demo-ripple 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+  }
+  @keyframes demo-ripple {
+    from {
+      transform: scale(0.2);
+      opacity: 1;
+    }
+    to {
+      transform: scale(1.4);
+      opacity: 0;
+    }
+  }
+
+  @media (min-width: 560px) {
+    .ui-select {
+      display: flex;
+    }
+  }
+  @media (min-width: 760px) {
+    .app-body {
+      grid-template-columns: minmax(0, 1fr) minmax(300px, 0.85fr);
+      height: 560px;
+    }
+    .app-detail {
+      display: block;
+    }
+  }
+  @media (min-width: 1080px) {
+    .app-body {
+      grid-template-columns: 204px minmax(0, 1fr) 424px;
+      height: 600px;
+    }
+    .app-side {
+      display: flex;
+    }
+  }
+</style>
+
+<script>
+  /**
+   * Guided tour: a cursor moves through the app mock-up and shows what ClarAI does.
+   * Runs only while the window is on screen, never with reduced motion.
+   */
+  const app = document.querySelector<HTMLElement>('[data-app-demo]');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  if (app && !reduce.matches) {
+    const cursor = app.querySelector<HTMLElement>('[data-cursor]')!;
+    const label = app.querySelector<HTMLElement>('[data-cursor-label]')!;
+    const toast = app.querySelector<HTMLElement>('[data-toast]')!;
+    const toastText = app.querySelector<HTMLElement>('[data-toast-text]')!;
+    const select = app.querySelector<HTMLElement>('[data-demo="select"]')!;
+    const selectLabel = app.querySelector<HTMLElement>('[data-select-label]')!;
+    const detail = app.querySelector<HTMLElement>('.app-detail')!;
+    const coach = app.querySelector<HTMLElement>('[data-coach]')!;
+    const el = (name: string) => app.querySelector<HTMLElement>(`[data-demo="${name}"]`);
+    const d = (name: string) => app.querySelector<HTMLElement>(`[data-detail="${name}"]`)!;
+
+    const prompts = {
+      'prompt-1': {
+        pos: 'Prompt 1 of 2',
+        time: '11. 11. 2026 08:55',
+        fp: 'f643f632a60d',
+        text: 'Turn these meeting notes into three short action items. Keep the owner and due date next to each item.',
+      },
+      'prompt-2': {
+        pos: 'Prompt 2 of 2',
+        time: '11. 11. 2026 08:56',
+        fp: '9b1e2c7a0d58',
+        text: 'Make the action items shorter and put them in a simple table.',
+      },
+    } as const;
+
+    let visible = false;
+    let pos = { x: 0, y: 0 };
+    let waiters: Array<() => void> = [];
+
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.isIntersecting;
+        if (visible) {
+          waiters.forEach((w) => w());
+          waiters = [];
+        }
+      },
+      { threshold: 0.35 },
+    );
+    io.observe(app);
+
+    const untilVisible = () =>
+      visible && !document.hidden
+        ? Promise.resolve()
+        : new Promise<void>((res) => {
+            waiters.push(res);
+            const poll = setInterval(() => {
+              if (visible && !document.hidden) {
+                clearInterval(poll);
+                res();
+              }
+            }, 400);
+          });
+
+    const sleep = async (ms: number) => {
+      await new Promise((r) => setTimeout(r, ms));
+      await untilVisible();
+    };
+
+    const shown = (node: HTMLElement | null): node is HTMLElement => {
+      if (!node || !node.getClientRects().length) return false;
+      const r = node.getBoundingClientRect();
+      const a = app.getBoundingClientRect();
+      return r.width > 0 && r.top >= a.top && r.bottom <= a.bottom && r.left >= a.left && r.right <= a.right;
+    };
+
+    const moveTo = async (node: HTMLElement, fx = 0.5, fy = 0.55) => {
+      const r = node.getBoundingClientRect();
+      const a = app.getBoundingClientRect();
+      const x = r.left - a.left + Math.min(r.width * fx, 60);
+      const y = r.top - a.top + r.height * fy;
+      const dist = Math.hypot(x - pos.x, y - pos.y);
+      const dur = Math.min(1.2, Math.max(0.5, 0.25 + dist / 800));
+      cursor.style.setProperty('--dur', `${dur}s`);
+      cursor.style.setProperty('--x', `${x}px`);
+      cursor.style.setProperty('--y', `${y}px`);
+      cursor.classList.toggle('is-flip', x > a.width - 200);
+      pos = { x, y };
+      await sleep(dur * 1000 + 100);
+    };
+
+    const say = (text: string | null) => {
+      if (!text) {
+        label.classList.remove('is-shown');
+        return;
+      }
+      label.textContent = text;
+      label.classList.add('is-shown');
+    };
+
+    const click = async (node: HTMLElement) => {
+      cursor.classList.add('is-press');
+      node.classList.add('is-press');
+      const ripple = document.createElement('span');
+      ripple.className = 'demo-ripple';
+      ripple.style.left = `${pos.x}px`;
+      ripple.style.top = `${pos.y}px`;
+      app.appendChild(ripple);
+      setTimeout(() => ripple.remove(), 850);
+      await sleep(160);
+      cursor.classList.remove('is-press');
+      node.classList.remove('is-press');
+    };
+
+    const hover = (node: HTMLElement | null, on: boolean) => node?.classList.toggle('is-hover', on);
+
+    const showToast = async (text: string) => {
+      toastText.textContent = text;
+      toast.classList.add('is-shown');
+      await sleep(1600);
+      toast.classList.remove('is-shown');
+    };
+
+    const filter = (provider: string | null) => {
+      selectLabel.textContent = provider ?? 'All providers';
+      app.querySelectorAll<HTMLElement>('[data-provider]').forEach((c) => {
+        c.classList.toggle('is-dim', !!provider && c.dataset.provider !== provider);
+      });
+      app.querySelectorAll<HTMLElement>('.ui-option').forEach((o) => {
+        o.classList.toggle('is-current', o.textContent === (provider ?? 'All providers'));
+      });
+    };
+
+    const openPrompt = async (key: keyof typeof prompts) => {
+      app.querySelectorAll('.prompt').forEach((p) => p.classList.toggle('is-selected', p === el(key)));
+      detail.classList.add('is-swapping');
+      await sleep(220);
+      const data = prompts[key];
+      d('pos').textContent = data.pos;
+      d('time').textContent = data.time;
+      d('fp').textContent = data.fp;
+      d('text').textContent = data.text;
+      d('chars').textContent = `${data.text.length} characters`;
+      detail.classList.remove('is-swapping');
+    };
+
+    // One step = go somewhere, optionally say something, do something.
+    type Step = () => Promise<void>;
+    const steps: Step[] = [
+      // 1. Every prompt is sealed
+      async () => {
+        const fp = el('fp');
+        if (!shown(fp)) return;
+        await moveTo(fp, 0.5);
+        hover(fp, true);
+        say('Sealed with a fingerprint');
+        await sleep(1800);
+        hover(fp, false);
+        say(null);
+      },
+      // 2. Filter by provider
+      async () => {
+        if (!shown(select)) return;
+        await moveTo(select, 0.5);
+        hover(select, true);
+        await click(select);
+        select.classList.add('is-open');
+        await sleep(450);
+        const claude = el('opt-claude')!;
+        await moveTo(claude, 0.3);
+        hover(claude, true);
+        say('Filter by provider');
+        await sleep(350);
+        await click(claude);
+        filter('Claude');
+        select.classList.remove('is-open');
+        hover(claude, false);
+        hover(select, false);
+        await sleep(1700);
+        say(null);
+        await moveTo(select, 0.5);
+        await click(select);
+        select.classList.add('is-open');
+        await sleep(400);
+        const all = el('opt-all')!;
+        await moveTo(all, 0.3);
+        hover(all, true);
+        await sleep(200);
+        await click(all);
+        filter(null);
+        select.classList.remove('is-open');
+        hover(all, false);
+        await sleep(500);
+      },
+      // 3. Open any prompt
+      async () => {
+        const p2 = el('prompt-2');
+        if (!shown(p2)) return;
+        await moveTo(p2, 0.35);
+        hover(p2, true);
+        say('Open any prompt');
+        await sleep(300);
+        await click(p2);
+        hover(p2, false);
+        await openPrompt('prompt-2');
+        await sleep(1100);
+        say(null);
+      },
+      // 4. Coaching
+      async () => {
+        const btn = el('coach');
+        if (!shown(btn)) return;
+        await moveTo(btn, 0.5);
+        hover(btn, true);
+        say('Get coaching');
+        await sleep(300);
+        await click(btn);
+        coach.classList.add('is-open');
+        hover(btn, false);
+        await sleep(2600);
+        say(null);
+      },
+      // 5. Save to library
+      async () => {
+        const btn = el('save');
+        if (!shown(btn)) return;
+        await moveTo(btn, 0.5);
+        hover(btn, true);
+        await sleep(250);
+        await click(btn);
+        hover(btn, false);
+        await showToast('Saved to your prompt library');
+      },
+      // 6. Back to the first prompt
+      async () => {
+        const p1 = el('prompt-1');
+        if (!shown(p1)) return;
+        await moveTo(p1, 0.35);
+        hover(p1, true);
+        await sleep(250);
+        await click(p1);
+        hover(p1, false);
+        coach.classList.remove('is-open');
+        await openPrompt('prompt-1');
+        await sleep(500);
+      },
+      // 7. Export
+      async () => {
+        const btn = el('export');
+        if (!shown(btn)) return;
+        await moveTo(btn, 0.5);
+        hover(btn, true);
+        say('Export for audits');
+        await sleep(400);
+        await click(btn);
+        hover(btn, false);
+        await showToast('Export ready: 11 prompts');
+        say(null);
+      },
+    ];
+
+    const run = async () => {
+      await new Promise((r) => setTimeout(r, 2600)); // let the hero settle
+      await untilVisible();
+      const a = app.getBoundingClientRect();
+      pos = { x: a.width * 0.42, y: a.height * 0.8 };
+      cursor.style.setProperty('--dur', '0s');
+      cursor.style.setProperty('--x', `${pos.x}px`);
+      cursor.style.setProperty('--y', `${pos.y}px`);
+      await sleep(50);
+      cursor.classList.add('is-on');
+      await sleep(400);
+      for (;;) {
+        for (const step of steps) await step();
+        await sleep(1200);
+      }
+    };
+    run();
+  }
+</script>

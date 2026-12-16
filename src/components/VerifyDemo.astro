@@ -1,0 +1,410 @@
+---
+import Icon from './Icon.astro';
+
+const original =
+  'Turn these meeting notes into three short action items. Keep the owner and due date next to each item.';
+const sentAt = '2026-11-11T08:55:12+01:00';
+---
+
+<section class="section section--subtle verify-section" id="verify">
+  <div class="container verify-grid">
+    <div class="verify-copy">
+      <div class="section-head reveal">
+        <h2 class="h2">Change one character. The proof breaks.</h2>
+        <p class="lead">
+          A fingerprint is calculated from the exact prompt text and the moment it was sent. Calculate it again later
+          and it either matches the record, or it doesn’t. There’s no in-between.
+        </p>
+      </div>
+
+      <ul class="verify-points reveal-stagger">
+        <li>
+          <Icon name="scale" size={20} />
+          <div>
+            <h3>Holds up in a dispute</h3>
+            <p>Show that a prompt was sent exactly as recorded, at exactly that time.</p>
+          </div>
+        </li>
+        <li>
+          <Icon name="user-check" size={20} />
+          <div>
+            <h3>Protects your people</h3>
+            <p>When questions come up about someone’s AI use, the record speaks for them.</p>
+          </div>
+        </li>
+        <li>
+          <Icon name="lock" size={20} />
+          <div>
+            <h3>Minimal by design</h3>
+            <p>A fingerprint holds only the prompt text and its timestamp, encrypted and hashed.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="verify-demo reveal" style="--delay: 0.1s">
+      <div class="verify card" data-verify data-original={original} data-sent={sentAt} data-state="ok">
+        <div class="verify-top">
+          <span class="verify-title"><Icon name="fingerprint" size={18} />Verify a prompt</span>
+          <span class="live"><span class="tag-dot"></span>Live demo</span>
+        </div>
+
+        <div class="verify-body">
+          <label class="verify-label" for="verify-text">
+            Prompt text
+            <span>Edit it and watch the fingerprint</span>
+          </label>
+          <textarea id="verify-text" class="verify-input" rows="4" spellcheck="false" data-input>{original}</textarea>
+          <div class="verify-meta">
+            <span><Icon name="clock" size={14} />Sent 11. 11. 2026, 08:55:12</span>
+            <span>ChatGPT</span>
+            <span class="verify-count"><span data-count>{original.length}</span>&nbsp;characters</span>
+          </div>
+
+          <dl class="verify-hashes">
+            <div>
+              <dt>Recorded fingerprint</dt>
+              <dd class="mono" data-recorded>····</dd>
+            </div>
+            <div>
+              <dt>Calculated now</dt>
+              <dd class="mono" data-current>····</dd>
+            </div>
+          </dl>
+
+          <div class="verify-status" role="status" aria-live="polite">
+            <p class="status-ok">
+              <Icon name="circle-check" size={18} />
+              <span><b>Verified.</b> This prompt matches the record exactly.</span>
+            </p>
+            <p class="status-fail">
+              <Icon name="circle-x" size={18} />
+              <span><b>Verification failed.</b> This isn’t the prompt that was recorded.</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="verify-foot">
+          <p>Runs in your browser. Nothing you type leaves this page.</p>
+          <div class="verify-buttons">
+            <button type="button" class="btn btn--ghost btn--sm" data-tamper>Simulate a change</button>
+            <button type="button" class="btn btn--ghost btn--sm" data-reset aria-label="Reset the prompt">
+              <Icon name="rotate" size={15} />
+              Reset
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .verify-grid {
+    display: grid;
+    gap: 56px;
+  }
+  .verify-points {
+    display: grid;
+    gap: 24px;
+    margin-top: 44px;
+  }
+  .verify-points li {
+    display: flex;
+    gap: 16px;
+  }
+  .verify-points :global(svg) {
+    flex: none;
+    margin-top: 2px;
+    color: var(--accent);
+  }
+  .verify-points h3 {
+    font-size: 16.5px;
+    font-weight: 580;
+    letter-spacing: -0.01em;
+  }
+  .verify-points p {
+    margin-top: 4px;
+    font-size: 15.5px;
+    color: var(--text-2);
+    max-width: 44ch;
+  }
+
+  /* Demo card */
+  .verify {
+    --state: var(--accent);
+    --state-soft: var(--accent-soft);
+    overflow: hidden;
+    box-shadow: var(--shadow-float);
+    transition: border-color 0.25s ease;
+  }
+  .verify[data-state='fail'] {
+    --state: var(--danger);
+    --state-soft: var(--danger-soft);
+    border-color: var(--danger-line);
+  }
+  .verify-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 22px;
+    border-bottom: 1px solid var(--border);
+  }
+  .verify-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 15px;
+    font-weight: 580;
+  }
+  .verify-title :global(svg) {
+    color: var(--text-2);
+  }
+  .live {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-3);
+  }
+  .tag-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent-bright);
+  }
+
+  .verify-body {
+    padding: 22px;
+  }
+  .verify-label {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+    font-size: 13.5px;
+    font-weight: 550;
+  }
+  .verify-label span {
+    font-weight: 400;
+    color: var(--text-3);
+  }
+  .verify-input {
+    display: block;
+    width: 100%;
+    min-height: 112px;
+    padding: 14px 16px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    background: #fff;
+    font-size: 16px;
+    line-height: 1.55;
+    resize: vertical;
+    transition:
+      border-color 0.18s ease,
+      box-shadow 0.18s ease;
+  }
+  .verify-input:hover {
+    border-color: #c7c7cc;
+  }
+  .verify-input:focus {
+    outline: none;
+    border-color: var(--text-2);
+    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.06);
+  }
+  .verify-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--text-2);
+  }
+  .verify-meta > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .verify-meta > .verify-count {
+    display: inline;
+  }
+  .verify-meta :global(svg) {
+    color: var(--text-3);
+  }
+
+  .verify-hashes {
+    display: grid;
+    gap: 14px;
+    margin-top: 22px;
+    padding-top: 20px;
+    border-top: 1px dashed var(--border-strong);
+  }
+  .verify-hashes dt {
+    font-size: 12.5px;
+    color: var(--text-3);
+    margin-bottom: 4px;
+  }
+  .verify-hashes dd {
+    display: grid;
+    grid-template-columns: repeat(4, max-content);
+    gap: 2px 0.7em;
+    font-size: clamp(13.5px, 1.5vw, 15px);
+    letter-spacing: 0.04em;
+    color: var(--text);
+  }
+  @media (min-width: 480px) {
+    .verify-hashes dd {
+      grid-template-columns: repeat(8, max-content);
+    }
+  }
+  .verify-hashes :global(.diff) {
+    color: var(--danger);
+    background: var(--danger-soft);
+    border-radius: 2px;
+  }
+
+  .verify-status {
+    margin-top: 20px;
+  }
+  .verify-status p {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: var(--radius);
+    background: var(--state-soft);
+    color: var(--state);
+    font-size: 14.5px;
+    line-height: 1.45;
+  }
+  .verify-status p :global(svg) {
+    flex: none;
+    margin-top: 1px;
+  }
+  .verify-status b {
+    font-weight: 600;
+  }
+  .verify .status-fail,
+  .verify[data-state='fail'] .status-ok {
+    display: none;
+  }
+  .verify[data-state='fail'] .status-fail {
+    display: flex;
+  }
+
+  .verify-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 16px;
+    padding: 14px 22px;
+    border-top: 1px solid var(--border);
+    background: #fafafc;
+  }
+  .verify-foot p {
+    font-size: 13px;
+    color: var(--text-3);
+  }
+  .verify-buttons {
+    display: flex;
+    gap: 8px;
+  }
+  .verify-buttons .btn {
+    background: #fff;
+  }
+  .verify-buttons .btn:hover {
+    background: var(--bg-subtle);
+  }
+
+  @media (min-width: 1024px) {
+    .verify-grid {
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+      gap: 80px;
+      align-items: center;
+    }
+  }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-verify]');
+
+  // SHA-256 via Web Crypto. Falls back to a non-cryptographic hash only if the
+  // page isn't in a secure context, so the demo still behaves the same way.
+  async function digest(input: string): Promise<string> {
+    if (window.crypto?.subtle) {
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(input));
+      return Array.from(new Uint8Array(buf), (b) => b.toString(16).padStart(2, '0')).join('');
+    }
+    let out = '';
+    for (let seed = 0; out.length < 64; seed++) {
+      let h1 = 0xdeadbeef ^ seed;
+      let h2 = 0x41c6ce57 ^ seed;
+      for (let i = 0; i < input.length; i++) {
+        const c = input.charCodeAt(i);
+        h1 = Math.imul(h1 ^ c, 2654435761);
+        h2 = Math.imul(h2 ^ c, 1597334677);
+      }
+      h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+      out += (h1 >>> 0).toString(16).padStart(8, '0');
+    }
+    return out.slice(0, 64);
+  }
+
+  const LENGTH = 32; // characters of the hash shown, in groups of four
+  const groups = (hex: string) => hex.slice(0, LENGTH).match(/.{4}/g) ?? [];
+
+  if (root) {
+    const original = root.dataset.original ?? '';
+    const sent = root.dataset.sent ?? '';
+    const input = root.querySelector<HTMLTextAreaElement>('[data-input]')!;
+    const recordedEl = root.querySelector<HTMLElement>('[data-recorded]')!;
+    const currentEl = root.querySelector<HTMLElement>('[data-current]')!;
+    const countEl = root.querySelector<HTMLElement>('[data-count]')!;
+    const fingerprint = (text: string) => digest(`${text}\n${sent}`);
+
+    let recorded = '';
+    let run = 0;
+
+    const render = async () => {
+      const id = ++run;
+      const text = input.value;
+      const current = await fingerprint(text);
+      if (id !== run) return; // a newer keystroke won
+
+      countEl.textContent = String(text.length);
+      currentEl.innerHTML = groups(current)
+        .map(
+          (group, g) =>
+            `<span>${[...group]
+              .map((ch, i) => (ch === recorded[g * 4 + i] ? ch : `<span class="diff">${ch}</span>`))
+              .join('')}</span>`,
+        )
+        .join('');
+      root.dataset.state = current === recorded ? 'ok' : 'fail';
+    };
+
+    fingerprint(original).then((hash) => {
+      recorded = hash;
+      recordedEl.innerHTML = groups(hash)
+        .map((group) => `<span>${group}</span>`)
+        .join('');
+      render();
+    });
+
+    input.addEventListener('input', render);
+    root.querySelector('[data-reset]')?.addEventListener('click', () => {
+      input.value = original;
+      render();
+    });
+    root.querySelector('[data-tamper]')?.addEventListener('click', () => {
+      input.value = input.value.includes('three') ? input.value.replace('three', 'four') : `${input.value} `;
+      render();
+    });
+  }
+</script>

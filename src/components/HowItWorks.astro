@@ -1,0 +1,305 @@
+---
+import Icon from './Icon.astro';
+import { providerLogos } from '../provider-logos';
+---
+
+<section class="section how" id="how-it-works">
+  <div class="container">
+    <div class="how-head">
+      <div class="section-head reveal">
+        <h2 class="h2">From prompt to proof in three steps.</h2>
+      </div>
+      <p class="lead how-lead reveal" style="--delay: 0.08s">
+        ClarAI runs quietly on each desktop next to the AI tools people already use. Nobody has to change how they
+        work.
+      </p>
+    </div>
+
+    <ol class="steps reveal-stagger">
+      <li class="step card">
+        <div class="step-visual" aria-hidden="true">
+          <div class="cap-rows">
+            <div class="cap-row">
+              <svg class="cap-logo" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" set:html={providerLogos.openai} />
+              <span class="cap-provider">ChatGPT</span>
+              <span class="cap-text">Turn these meeting notes into…</span>
+              <span class="cap-time mono">08:55</span>
+            </div>
+            <div class="cap-row">
+              <svg class="cap-logo" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" set:html={providerLogos.claude} />
+              <span class="cap-provider">Claude</span>
+              <span class="cap-text">Rewrite this update so it…</span>
+              <span class="cap-time mono">09:20</span>
+            </div>
+            <div class="cap-row">
+              <Icon name="terminal" size={14} />
+              <span class="cap-provider">Agent</span>
+              <span class="cap-text">Summarise the open tickets…</span>
+              <span class="cap-time mono">09:31</span>
+            </div>
+          </div>
+        </div>
+        <div class="step-copy">
+          <span class="step-num mono">01</span>
+          <h3 class="h3">Capture</h3>
+          <p class="body">
+            With capture switched on, ClarAI records each prompt sent to the major AI providers, from the browser or a
+            local agent.
+          </p>
+        </div>
+      </li>
+
+      <li class="step card">
+        <div class="step-visual" aria-hidden="true">
+          <div class="seal">
+            <div class="seal-inputs">
+              <span class="seal-in"><Icon name="file-text" size={14} />Prompt text</span>
+              <span class="seal-plus">+</span>
+              <span class="seal-in"><Icon name="clock" size={14} />11. 11. 2026 08:55</span>
+            </div>
+            <svg class="seal-arrow" width="12" height="28" viewBox="0 0 12 28" fill="none">
+              <path d="M6 0v26M1 21l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+              ></path>
+            </svg>
+            <span class="seal-out"><Icon name="fingerprint" size={16} /><span class="mono">f643 f632 a60d</span></span>
+          </div>
+        </div>
+        <div class="step-copy">
+          <span class="step-num mono">02</span>
+          <h3 class="h3">Seal</h3>
+          <p class="body">
+            Every prompt gets its own encrypted, hashed fingerprint, built from just its text and the exact time it was
+            sent.
+          </p>
+        </div>
+      </li>
+
+      <li class="step card">
+        <div class="step-visual" aria-hidden="true">
+          <div class="check">
+            <div class="check-row">
+              <span class="check-label">Recorded</span><span class="mono">f643f632a60d</span>
+            </div>
+            <div class="check-row">
+              <span class="check-label">Calculated</span><span class="mono">f643f632a60d</span>
+            </div>
+            <div class="check-result"><Icon name="circle-check" size={16} />Matches the record</div>
+          </div>
+        </div>
+        <div class="step-copy">
+          <span class="step-num mono">03</span>
+          <h3 class="h3">Verify</h3>
+          <p class="body">
+            Check any fingerprint in the Verify tab. If the prompt changed in any way, even by one character,
+            verification fails.
+          </p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<style>
+  .how-head {
+    display: grid;
+    gap: 24px;
+    align-items: end;
+  }
+  .how-lead {
+    max-width: 440px;
+  }
+
+  .steps {
+    display: grid;
+    gap: 20px;
+    margin-top: clamp(48px, 6vw, 72px);
+  }
+  .step {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .step-visual {
+    display: grid;
+    place-items: center;
+    height: 208px;
+    margin: 8px 8px 0;
+    padding: 20px;
+    border-radius: 12px;
+    background: var(--bg-subtle);
+  }
+  .step-copy {
+    display: grid;
+    gap: 10px;
+    padding: 24px 28px 30px;
+  }
+  .step-num {
+    font-size: 12.5px;
+    color: var(--accent);
+    font-weight: 500;
+  }
+  .step-copy .body {
+    font-size: 15.5px;
+  }
+
+  /* 01 capture rows */
+  .cap-rows {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    width: 100%;
+    max-width: 320px;
+  }
+  .cap-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 38px;
+    padding: 0 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #fff;
+    font-size: 12.5px;
+    color: var(--text-2);
+    box-shadow: var(--shadow-xs);
+  }
+  .cap-row {
+    min-width: 0;
+  }
+  .cap-row:nth-child(2) {
+    margin-inline: 12px 0;
+  }
+  .cap-row:nth-child(1),
+  .cap-row:nth-child(3) {
+    margin-inline: 0 12px;
+  }
+  .cap-row :global(svg) {
+    flex: none;
+    width: 14px;
+    height: 14px;
+    color: var(--text-3);
+  }
+  .cap-row .cap-logo {
+    color: var(--text);
+  }
+  .cap-provider {
+    flex: none;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .cap-text {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .cap-time {
+    flex: none;
+    font-size: 11.5px;
+    color: var(--text-3);
+  }
+
+  /* 02 seal */
+  .seal {
+    display: grid;
+    justify-items: center;
+    gap: 10px;
+  }
+  .seal-inputs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+  }
+  .seal-in {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 32px;
+    padding: 0 10px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: #fff;
+    font-size: 12.5px;
+    color: var(--text-2);
+  }
+  .seal-in :global(svg) {
+    color: var(--text-3);
+  }
+  .seal-plus {
+    color: var(--text-3);
+    font-size: 14px;
+  }
+  .seal-arrow {
+    color: var(--border-strong);
+  }
+  .seal-out {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 40px;
+    padding: 0 14px;
+    border-radius: 8px;
+    background: var(--text);
+    color: #fff;
+    font-size: 14px;
+    letter-spacing: 0.02em;
+    box-shadow: var(--shadow-float);
+  }
+  .seal-out :global(svg) {
+    color: var(--accent-bright);
+  }
+
+  /* 03 verify */
+  .check {
+    display: grid;
+    gap: 8px;
+    width: 100%;
+    max-width: 300px;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: var(--shadow-xs);
+  }
+  .check-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 12.5px;
+  }
+  .check-row .mono {
+    color: var(--text);
+    letter-spacing: 0.02em;
+  }
+  .check-label {
+    color: var(--text-3);
+  }
+  .check-result {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 4px;
+    padding: 8px 10px;
+    border-radius: 7px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 550;
+  }
+
+  @media (min-width: 900px) {
+    .how-head {
+      grid-template-columns: 1.4fr 1fr;
+      gap: 48px;
+    }
+    .how-lead {
+      justify-self: end;
+    }
+    .steps {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

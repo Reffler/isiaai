@@ -1,0 +1,450 @@
+---
+/**
+ * "The question lands on your desk": four people ask a leader about AI, and each
+ * gets a straight answer with the evidence underneath. Tabs on the left, answer on the right.
+ * Everything shown is sample data.
+ */
+import Icon from './Icon.astro';
+import UsageBars from './UsageBars.astro';
+import { providerLogos } from '../provider-logos';
+
+const items = [
+  {
+    id: 'client',
+    who: 'A client',
+    q: 'Did you use AI on our project?',
+    a: 'Yes, for drafts and summaries. I can show you what we asked it, and when.',
+  },
+  {
+    id: 'board',
+    who: 'The board',
+    q: 'How much do we really rely on AI?',
+    a: 'More each month. Usage is up 8% on last quarter, and here’s the trend.',
+  },
+  {
+    id: 'auditor',
+    who: 'An auditor',
+    q: 'How do you help people use AI well?',
+    a: 'They get coaching on their own prompts. 58 people used it this quarter.',
+  },
+  {
+    id: 'team',
+    who: 'Your team',
+    q: 'Can I use AI for this customer letter?',
+    a: 'Go ahead. If something confidential slips in, it’s stopped before it’s sent.',
+  },
+] as const;
+
+const record = [
+  { logo: providerLogos.claude, text: 'Summarise the workshop notes for the client', when: '3 Nov, 10:12' },
+  { logo: providerLogos.openai, text: 'Draft three options for the project timeline', when: '5 Nov, 14:40' },
+  { logo: providerLogos.copilot, text: 'Shorten the status report to one page', when: '11 Nov, 08:55' },
+];
+---
+
+<section class="section desk-section">
+  <div class="container">
+    <h2 class="h2 desk-title reveal">Four questions are on their way to you.</h2>
+<div class="desk reveal" data-desk>
+  <div class="desk-tabs" role="tablist" aria-label="Questions leaders get about AI" aria-orientation="vertical">
+    {
+      items.map((item, i) => (
+        <button
+          type="button"
+          role="tab"
+          class="desk-tab"
+          id={`desk-tab-${item.id}`}
+          aria-controls={`desk-panel-${item.id}`}
+          aria-selected={i === 0 ? 'true' : 'false'}
+          tabindex={i === 0 ? 0 : -1}
+        >
+          <span class="desk-who">{item.who}</span>
+          <span class="desk-q">{item.q}</span>
+        </button>
+      ))
+    }
+  </div>
+
+  <div class="desk-panels">
+    {
+      items.map((item, i) => (
+        <div
+          role="tabpanel"
+          class:list={['desk-panel', { 'is-active': i === 0 }]}
+          id={`desk-panel-${item.id}`}
+          aria-labelledby={`desk-tab-${item.id}`}
+        >
+          <p class="desk-panel-q">{item.q}</p>
+          <p class="desk-label">Your answer <span>Example</span></p>
+          <p class="desk-a">{item.a}</p>
+
+          <div class="desk-proof" aria-hidden="true">
+            {item.id === 'client' && (
+              <div class="rec">
+                <ul>
+                  {record.map((r) => (
+                    <li>
+                      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" fill-rule="evenodd" set:html={r.logo} />
+                      <span class="rec-text">{r.text}</span>
+                      <span class="rec-when">{r.when}</span>
+                    </li>
+                  ))}
+                </ul>
+                <p class="note note--ok"><Icon name="circle-check" size={16} />Unchanged since the day it was recorded</p>
+              </div>
+            )}
+            {item.id === 'board' && <UsageBars decorative height={132} caption="AI prompts per week" />}
+            {item.id === 'auditor' && (
+              <div class="lesson">
+                <p class="lesson-before">summarise this contract</p>
+                <p class="note"><Icon name="lightbulb" size={16} />Name the reader, ask for a format</p>
+                <p class="lesson-after">
+                  Summarise this contract in five bullet points for a reader without legal training. Flag every deadline.
+                </p>
+              </div>
+            )}
+            {item.id === 'team' && (
+              <div class="stop">
+                <p class="stop-text">
+                  Write a friendly reminder to Anna Becker, born <mark>14.03.1986</mark>, to pay into{' '}
+                  <mark>DE89 3704 0044 0532 0130 00</mark> by Friday.
+                </p>
+                <p class="note note--stop"><Icon name="shield-alert" size={16} />Held before sending: birth date and IBAN</p>
+              </div>
+            )}
+          </div>
+        </div>
+      ))
+    }
+  </div>
+</div>
+  </div>
+</section>
+
+<style>
+  .desk-section {
+    background: var(--bg-dark);
+    color: var(--text-on-dark);
+  }
+  .desk-title {
+    max-width: 11em;
+    margin-bottom: clamp(40px, 6vw, 88px);
+    color: #fff;
+  }
+  .desk {
+    display: grid;
+    gap: 14px;
+  }
+
+  /* Questions */
+  .desk-tabs {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .desk-tab {
+    position: relative;
+    flex: 1 0 auto;
+    padding: 10px 8px;
+    border-radius: var(--radius);
+    text-align: center;
+    color: #8e9b98;
+    transition:
+      color 0.2s ease,
+      background-color 0.2s ease;
+  }
+  .desk-tab:hover {
+    color: #fff;
+  }
+  .desk-who {
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .desk-q {
+    display: none;
+  }
+  .desk-tab[aria-selected='true'] {
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+  }
+
+  /* Answers: all panels share one grid cell, so the card never changes height */
+  .desk-panels {
+    display: grid;
+    border-radius: var(--radius-lg);
+    background: #fff;
+    color: var(--text);
+  }
+  .desk-panel {
+    grid-area: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 24px 20px 20px;
+    visibility: hidden;
+    opacity: 0;
+  }
+  .desk-panel.is-active {
+    visibility: visible;
+    opacity: 1;
+    transition: opacity 0.35s ease;
+  }
+  .desk-panel-q {
+    margin-bottom: 20px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+    font-size: 17px;
+    line-height: 1.4;
+    color: var(--text-2);
+  }
+  .desk-label span {
+    font-weight: 400;
+    color: var(--text-3);
+  }
+  .desk-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13.5px;
+    font-weight: 550;
+    color: var(--accent);
+  }
+  .desk-a {
+    max-width: 22em;
+    margin-top: 8px;
+    font-size: clamp(25px, 2.8vw, 38px);
+    font-weight: 560;
+    line-height: 1.2;
+    letter-spacing: -0.034em;
+    text-wrap: pretty;
+  }
+  .desk-proof {
+    margin-top: auto;
+    padding-top: 32px;
+  }
+
+  /* Evidence */
+  .note {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--text-2);
+  }
+  .note :global(svg) {
+    flex: none;
+    color: var(--accent);
+  }
+  .note--ok {
+    color: var(--accent);
+    font-weight: 550;
+  }
+  .note--stop,
+  .note--stop :global(svg) {
+    color: var(--danger);
+  }
+  .note--stop {
+    font-weight: 550;
+  }
+
+  .rec,
+  .lesson,
+  .stop {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .rec li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-top: 1px solid var(--border);
+    font-size: 14.5px;
+  }
+  .rec li:last-child {
+    border-bottom: 1px solid var(--border);
+  }
+  .rec li svg {
+    flex: none;
+  }
+  .rec-text {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .rec-when {
+    flex: none;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-3);
+  }
+  .lesson-before,
+  .lesson-after,
+  .stop-text {
+    padding: 14px 16px;
+    border-radius: var(--radius);
+    font-size: 15px;
+    line-height: 1.55;
+  }
+  .lesson-before {
+    background: var(--bg-subtle);
+    color: var(--text-2);
+  }
+  .lesson-after {
+    background: var(--accent-soft);
+  }
+  .stop-text {
+    border: 1px solid var(--border-strong);
+  }
+  .stop mark {
+    padding: 1px 3px;
+    border-radius: 3px;
+    background: var(--danger-soft);
+    color: var(--danger);
+  }
+
+  @media (max-width: 519px) {
+    .rec-when {
+      display: none;
+    }
+  }
+
+  @media (min-width: 900px) {
+    .desk {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 72px;
+    }
+    .desk-tabs {
+      flex-direction: column;
+      gap: 0;
+      overflow: visible;
+      padding: 0;
+    }
+    .desk-tab {
+      display: grid;
+      align-content: center;
+      gap: 4px;
+      flex: 1;
+      padding: 20px 0;
+      transition:
+        color 0.2s ease,
+        padding 0.35s var(--ease);
+      border-radius: 0;
+      text-align: left;
+    }
+    .desk-tab + .desk-tab {
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    .desk-tab[aria-selected='true'] {
+      padding-left: 32px;
+      background: none;
+    }
+    .desk-tab::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 50%;
+      width: 14px;
+      height: 14px;
+      margin-top: -7px;
+      border-radius: 2px;
+      background: var(--teal);
+      transform: scale(0);
+      transition: transform 0.3s var(--ease);
+    }
+    .desk-tab[aria-selected='true']::before {
+      transform: none;
+    }
+    .desk-who {
+      font-size: 14px;
+      font-weight: 450;
+    }
+    .desk-q {
+      display: block;
+      font-size: clamp(22px, 2.5vw, 34px);
+      font-weight: 560;
+      line-height: 1.15;
+      letter-spacing: -0.032em;
+      text-wrap: balance;
+    }
+    .desk-panel {
+      min-height: 500px;
+      padding: 44px 48px;
+    }
+    .desk-panel-q {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .desk-panel.is-active .desk-a {
+      animation: fade-up 0.5s var(--ease) both;
+    }
+    .desk-panel.is-active .desk-proof {
+      animation: fade-up 0.6s var(--ease) 0.14s both;
+    }
+  }
+
+  /* Without JS: no tabs, every question with its answer */
+  :global(html:not(.js)) .desk {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :global(html:not(.js)) .desk-tabs {
+    display: none;
+  }
+  :global(html:not(.js)) .desk-panel {
+    grid-area: auto;
+    min-height: 0;
+    visibility: visible;
+    opacity: 1;
+  }
+  :global(html:not(.js)) .desk-panel-q {
+    display: block;
+  }
+</style>
+
+<script>
+  const desk = document.querySelector<HTMLElement>('[data-desk]');
+  if (desk) {
+    const tabs = [...desk.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const list = desk.querySelector<HTMLElement>('[role="tablist"]')!;
+    const select = (tab: HTMLButtonElement, focus = false) => {
+      for (const t of tabs) {
+        const on = t === tab;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')!)?.classList.toggle('is-active', on);
+      }
+      if (focus) tab.focus();
+      // Keep the chosen tab in view in the horizontal (mobile) layout, without moving the page
+      if (list.scrollWidth > list.clientWidth) {
+        list.scrollTo({ left: tab.offsetLeft - list.clientWidth / 2 + tab.offsetWidth / 2, behavior: 'smooth' });
+      }
+    };
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => select(tab));
+      tab.addEventListener('keydown', (e) => {
+        const next: Record<string, number> = {
+          ArrowDown: i + 1,
+          ArrowRight: i + 1,
+          ArrowUp: i - 1,
+          ArrowLeft: i - 1,
+          Home: 0,
+          End: tabs.length - 1,
+        };
+        if (!(e.key in next)) return;
+        e.preventDefault();
+        select(tabs[(next[e.key] + tabs.length) % tabs.length], true);
+      });
+    });
+    // The tabs run across on small screens and down on large ones
+    const wide = window.matchMedia('(min-width: 900px)');
+    const orient = () => list.setAttribute('aria-orientation', wide.matches ? 'vertical' : 'horizontal');
+    orient();
+    wide.addEventListener('change', orient);
+  }
+</script>

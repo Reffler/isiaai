@@ -1,0 +1,143 @@
+---
+import Icon from './Icon.astro';
+import CubeField from './CubeField.astro';
+import Providers from './Providers.astro';
+import { site } from '../site';
+---
+
+<section class="hero" data-nav-tint>
+  <div class="hero-field"><CubeField mode="light" /></div>
+
+  <div class="container hero-inner">
+    <h1 class="hero-title">
+      <span>Say yes</span> <span>to AI.</span> <span>And stand</span> <span>behind it.</span>
+    </h1>
+    <p class="hero-sub">
+      ClarAI shows team leads and managing directors how AI is used, keeps confidential data in the company and helps
+      everyone get better results from it.
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn--dark" href={site.demoUrl} target="_blank" rel="noopener">
+        Book a demo
+        <Icon name="arrow-right" size={16} class="arrow" />
+      </a>
+      <a class="btn btn--line" href="#leaders">What changes for you</a>
+    </div>
+  </div>
+</section>
+
+<div class="container strip">
+  <Providers label="Works alongside the AI tools your team already uses" />
+</div>
+
+<style>
+  .hero {
+    position: relative;
+    margin-top: calc(var(--nav-h) * -1);
+    padding-top: var(--nav-h);
+    background: var(--mint);
+    overflow: hidden;
+  }
+  .hero-inner {
+    position: relative;
+    padding-block: clamp(36px, 6vw, 64px) 0;
+    pointer-events: none; /* lets the pointer light reach the cubes */
+  }
+  .hero-inner a {
+    pointer-events: auto;
+  }
+  .hero-title {
+    font-size: clamp(64px, 19vw, 104px);
+    font-weight: 640;
+    line-height: 0.9;
+    letter-spacing: -0.06em;
+    color: var(--bg-dark);
+  }
+  .hero-title span {
+    display: block;
+    width: fit-content;
+  }
+  .hero-sub {
+    max-width: 25em;
+    margin-top: 28px;
+    font-size: clamp(17px, 1.5vw, 20px);
+    line-height: 1.5;
+    color: #24403b;
+    text-wrap: pretty;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 32px;
+  }
+  .btn--line {
+    --btn-bg: transparent;
+    --btn-fg: var(--bg-dark);
+    --btn-border: rgba(10, 20, 18, 0.35);
+  }
+  .btn--line:hover {
+    --btn-bg: rgba(255, 255, 255, 0.6);
+    --btn-border: var(--bg-dark);
+  }
+  .hero-field {
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 340px;
+  }
+
+  .strip :global(.providers) {
+    margin-block: 40px;
+  }
+
+  @media (max-width: 899px) {
+    .hero-inner {
+      padding-bottom: 300px;
+    }
+  }
+  @media (min-width: 900px) {
+    .hero-inner {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: min(860px, calc(100vh - var(--nav-h)));
+      padding-block: 40px 64px;
+    }
+    .hero-title {
+      font-size: clamp(92px, min(10.4vw, 16.5vh), 158px);
+    }
+    .hero-field {
+      inset: 0 0 0 auto;
+      width: 66%;
+      height: 100%;
+    }
+    .strip :global(.providers) {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      margin-block: 34px;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js) .hero-title span {
+      animation: fade-up 0.8s var(--ease) both;
+    }
+    :global(.js) .hero-title span:nth-child(2) {
+      animation-delay: 0.07s;
+    }
+    :global(.js) .hero-title span:nth-child(3) {
+      animation-delay: 0.14s;
+    }
+    :global(.js) .hero-title span:nth-child(4) {
+      animation-delay: 0.21s;
+    }
+    :global(.js) .hero-sub {
+      animation: fade-up 0.8s var(--ease) 0.32s both;
+    }
+    :global(.js) .hero-actions {
+      animation: fade-up 0.8s var(--ease) 0.4s both;
+    }
+  }
+</style>

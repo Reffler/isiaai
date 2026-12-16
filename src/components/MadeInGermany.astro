@@ -1,0 +1,115 @@
+---
+import CubeMark from './CubeMark.astro';
+---
+
+<figure class="mig">
+  <div class="seal" aria-hidden="true">
+    <svg class="seal-ring" viewBox="0 0 240 240">
+      <defs>
+        <path id="seal-circle" d="M120,120 m-92,0 a92,92 0 1,1 184,0 a92,92 0 1,1 -184,0"></path>
+      </defs>
+      <circle cx="120" cy="120" r="117" fill="#fff" stroke="var(--border-strong)" stroke-width="1"></circle>
+      <circle cx="120" cy="120" r="76" fill="none" stroke="var(--border)" stroke-width="1"></circle>
+      <text class="seal-text">
+        <textPath href="#seal-circle" startOffset="0" textLength="568" lengthAdjust="spacing">
+          Made in Germany · Entwickelt in Deutschland ·
+        </textPath>
+      </text>
+    </svg>
+    <div class="seal-core">
+      <CubeMark size={56} />
+      <span class="seal-flag"><i></i><i></i><i></i></span>
+    </div>
+  </div>
+
+  <figcaption class="mig-copy">
+    <span class="mig-title">Made in Germany</span>
+    <span class="mig-text">Designed and developed by our team in Germany, for European companies and European rules.</span>
+  </figcaption>
+</figure>
+
+<style>
+  .mig {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 32px;
+    padding: clamp(40px, 5vw, 56px) 32px;
+    border-radius: var(--radius-lg);
+    background: var(--bg-subtle);
+    text-align: center;
+  }
+
+  .seal {
+    position: relative;
+    width: min(240px, 64vw);
+    aspect-ratio: 1;
+    filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.08)) drop-shadow(0 2px 4px rgba(0, 0, 0, 0.04));
+  }
+  .seal-ring {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .seal-ring {
+      animation: seal-spin 60s linear infinite;
+    }
+  }
+  @keyframes seal-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  .seal-text {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    fill: var(--text-2);
+  }
+  .seal-core {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 14px;
+  }
+  .seal-flag {
+    display: grid;
+    width: 34px;
+    height: 20px;
+    overflow: hidden;
+    border-radius: 3px;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06);
+  }
+  .seal-flag i:nth-child(1) {
+    background: #000;
+  }
+  .seal-flag i:nth-child(2) {
+    background: #dd0000;
+  }
+  .seal-flag i:nth-child(3) {
+    background: #ffce00;
+  }
+
+  .mig-copy {
+    display: grid;
+    gap: 8px;
+    max-width: 320px;
+  }
+  .mig-title {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+  .mig-text {
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--text-2);
+  }
+</style>

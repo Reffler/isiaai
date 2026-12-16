@@ -1,0 +1,12 @@
+---
+import LegalPage from '../components/LegalPage.astro';
+import { site } from '../site';
+---
+
+<LegalPage title="Privacy policy" overline="Legal" heading="Privacy policy">
+  <!-- TODO: paste the privacy policy (Datenschutzerklärung) from the current site. -->
+  <p>
+    This website loads no third-party fonts, trackers or analytics. Our full privacy policy is being moved to this
+    page. Until then, please contact us at <a href={`mailto:${site.email}`}>{site.email}</a>.
+  </p>
+</LegalPage>

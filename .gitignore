@@ -1,0 +1,9 @@
+dist/
+.astro/
+node_modules/
+.env
+.env.*
+.DS_Store
+backup/
+# npm is used here; a second lockfile would confuse the GitHub build
+pnpm-lock.yaml

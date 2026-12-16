@@ -1,0 +1,206 @@
+---
+/**
+ * Illustration of the EU AI Act as a printed regulation cover.
+ * Drawn in HTML/SVG; decorative, so hidden from assistive tech.
+ */
+const stars = Array.from({ length: 12 }, (_, i) => {
+  const a = (i * 30 - 90) * (Math.PI / 180);
+  return { x: 45 + 20 * Math.cos(a), y: 30 + 20 * Math.sin(a) };
+});
+// Five-pointed star, outer radius 3.3
+const starPath = Array.from({ length: 10 }, (_, i) => {
+  const r = i % 2 === 0 ? 3.3 : 1.32;
+  const a = (i * 36 - 90) * (Math.PI / 180);
+  return `${(r * Math.cos(a)).toFixed(2)},${(r * Math.sin(a)).toFixed(2)}`;
+}).join(' ');
+---
+
+<div class="doc-stage" aria-hidden="true">
+  <div class="doc doc--back2"></div>
+  <div class="doc doc--back1"></div>
+  <div class="doc doc--front">
+    <svg class="doc-flag" viewBox="0 0 90 60" width="90" height="60">
+      <rect width="90" height="60" fill="#003399"></rect>
+      {stars.map((s) => <polygon points={starPath} transform={`translate(${s.x.toFixed(2)} ${s.y.toFixed(2)})`} fill="#FFCC00" />)}
+    </svg>
+
+    <p class="doc-title">EU AI Act</p>
+
+    <p class="doc-kicker">Regulation (EU) 2024/1689</p>
+    <p class="doc-desc">
+      of the European Parliament and of the Council of 13 June 2024 laying down harmonised rules on artificial
+      intelligence (Artificial Intelligence Act)
+    </p>
+    <p class="doc-ref">OJ L, 12.7.2024</p>
+
+    <p class="doc-foot">European<br />Union</p>
+
+    <span class="doc-tab">Art. 4</span>
+  </div>
+
+  <div class="doc-note">
+    <span class="doc-note-icon">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg>
+    </span>
+    <span>
+      <b>AI literacy</b>
+      <small>Coaching records, ready to show</small>
+    </span>
+  </div>
+</div>
+
+<style>
+  .doc-stage {
+    position: relative;
+    width: min(100%, 380px);
+    aspect-ratio: 0.72;
+    margin-inline: auto;
+  }
+  .doc {
+    position: absolute;
+    inset: 0;
+    border-radius: 6px;
+    background: #fff;
+    box-shadow:
+      0 0 0 1px rgba(0, 0, 0, 0.06),
+      0 1px 2px rgba(0, 0, 0, 0.05);
+  }
+  .doc--back2 {
+    transform: rotate(5deg) translate(14px, 6px);
+    background: #fafafc;
+  }
+  .doc--back1 {
+    transform: rotate(2.4deg) translate(7px, 3px);
+    background: #fdfdfe;
+  }
+  .doc--front {
+    display: flex;
+    flex-direction: column;
+    padding: 15% 12% 11%;
+    transform: rotate(-1.5deg);
+    box-shadow:
+      0 0 0 1px rgba(0, 0, 0, 0.06),
+      0 2px 4px rgba(0, 0, 0, 0.04),
+      0 24px 60px -16px rgba(0, 0, 0, 0.22);
+    color: #111;
+  }
+  .doc-flag {
+    width: 30%;
+    height: auto;
+    border-radius: 1px;
+  }
+  .doc-title {
+    margin-top: 7%;
+    font-size: clamp(38px, 4.6vw, 54px);
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: 1;
+  }
+  .doc-kicker {
+    margin-top: 9%;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+  }
+  .doc-desc {
+    margin-top: 6px;
+    font-size: 12.5px;
+    font-weight: 560;
+    line-height: 1.38;
+    letter-spacing: -0.01em;
+    text-wrap: pretty;
+  }
+  .doc-ref {
+    margin-top: 10px;
+    font-size: 11.5px;
+    font-weight: 500;
+    color: #3a3a3c;
+  }
+  .doc-foot {
+    margin-top: auto;
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+  }
+  .doc-tab {
+    position: absolute;
+    top: 22%;
+    right: -14px;
+    padding: 6px 10px 6px 12px;
+    border-radius: 4px 6px 6px 4px;
+    background: var(--accent);
+    color: #fff;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  }
+
+  .doc-note {
+    position: absolute;
+    right: -36px;
+    bottom: 9%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px 10px 10px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.96);
+    box-shadow:
+      0 0 0 1px rgba(0, 0, 0, 0.06),
+      0 12px 32px -8px rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(8px);
+  }
+  .doc-note-icon {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .doc-note b {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  .doc-note small {
+    font-size: 12px;
+    color: var(--text-3);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .doc--front,
+    .doc--back1,
+    .doc--back2,
+    .doc-note {
+      transition: transform 0.6s var(--ease);
+    }
+    .doc-stage:hover .doc--front {
+      transform: rotate(-0.5deg) translateY(-4px);
+    }
+    .doc-stage:hover .doc--back2 {
+      transform: rotate(6.5deg) translate(20px, 8px);
+    }
+    .doc-stage:hover .doc-note {
+      transform: translateY(-4px);
+    }
+  }
+
+  @media (max-width: 479px) {
+    .doc-stage {
+      margin-bottom: 48px;
+    }
+    .doc-note {
+      right: -6px;
+      bottom: -13%;
+    }
+    .doc-tab {
+      right: -8px;
+    }
+  }
+</style>

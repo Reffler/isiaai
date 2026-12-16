@@ -1,0 +1,456 @@
+---
+import Icon from './Icon.astro';
+import UsageBars from './UsageBars.astro';
+
+const library = [
+  { title: 'Meeting notes to action items', meta: 'Used 48 times' },
+  { title: 'Summarise a contract for a non-lawyer', meta: 'Used 31 times' },
+  { title: 'Friendly reply to a customer complaint', meta: 'Used 27 times' },
+  { title: 'Proofread a short note', meta: 'Used 19 times' },
+];
+---
+
+<section class="section features" id="features">
+  <div class="container">
+    <div class="section-head reveal">
+      <h2 class="h2">Better prompts, nothing lost, clear numbers.</h2>
+      <p class="lead">
+        ClarAI doesn’t just record AI use. It helps people get better at it, and gives management the figures to
+        steer it.
+      </p>
+    </div>
+
+    <div class="bento">
+      <!-- Coaching -->
+      <article class="tile tile--coach card reveal">
+        <div class="tile-copy">
+          <span class="tile-kicker"><Icon name="message" size={16} />Prompt coaching</span>
+          <h3 class="h3">A second opinion on every prompt.</h3>
+          <p class="body">
+            Pick any past prompt. ClarAI uses AI to review how it was written, then gives tips or suggests a stronger
+            version.
+          </p>
+        </div>
+        <div class="coach" aria-hidden="true">
+          <div class="coach-before">
+            <span class="coach-label">Original</span>
+            <p>summarise this contract</p>
+          </div>
+          <ul class="coach-tips">
+            <li><Icon name="lightbulb" size={14} />Name the audience</li>
+            <li><Icon name="lightbulb" size={14} />Ask for a format</li>
+            <li><Icon name="lightbulb" size={14} />Say what to look out for</li>
+          </ul>
+          <div class="coach-after">
+            <span class="coach-label coach-label--accent">Suggested</span>
+            <p>
+              Summarise the attached contract in five bullet points for a reader without legal training. Flag every
+              deadline and payment term.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Library -->
+      <article class="tile tile--library card reveal" style="--delay: 0.08s">
+        <div class="tile-copy">
+          <span class="tile-kicker"><Icon name="library" size={16} />Prompt library</span>
+          <h3 class="h3">Keep what works.</h3>
+          <p class="body">Save strong prompts and reuse them, instead of digging through old chats.</p>
+        </div>
+        <ul class="lib" aria-hidden="true">
+          {
+            library.map((item) => (
+              <li>
+                <Icon name="bookmark" size={15} />
+                <span class="lib-title">{item.title}</span>
+                <span class="lib-meta">{item.meta}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </article>
+
+      <!-- History -->
+      <article class="tile tile--history card reveal">
+        <div class="tile-copy">
+          <span class="tile-kicker"><Icon name="history" size={16} />History</span>
+          <h3 class="h3">Find any prompt in seconds.</h3>
+          <p class="body">Search, filter by provider, select several at once and export them.</p>
+        </div>
+        <div class="hist" aria-hidden="true">
+          <div class="hist-search"><Icon name="search" size={15} /><span>budget</span><span class="caret"></span></div>
+          <div class="hist-filters">
+            <span class="hist-chip is-on">All providers</span>
+            <span class="hist-chip">ChatGPT</span>
+            <span class="hist-chip">Claude</span>
+            <span class="hist-chip">Copilot</span>
+          </div>
+          <ul class="hist-results">
+            <li class="is-checked">
+              <span class="hist-check"><Icon name="check" size={12} stroke={2.5} /></span>
+              <span>Draft the Q4 <em>budget</em> summary</span>
+              <span class="hist-p">Claude</span>
+            </li>
+            <li class="is-checked">
+              <span class="hist-check"><Icon name="check" size={12} stroke={2.5} /></span>
+              <span>Compare <em>budget</em> lines 2025/26</span>
+              <span class="hist-p">Copilot</span>
+            </li>
+            <li>
+              <span class="hist-check hist-check--off"></span>
+              <span>Explain the travel <em>budget</em> policy</span>
+              <span class="hist-p">ChatGPT</span>
+            </li>
+          </ul>
+          <span class="hist-export"><Icon name="download" size={14} />Export 2 prompts</span>
+        </div>
+      </article>
+
+      <!-- Dashboard -->
+      <article class="tile tile--dash card reveal" style="--delay: 0.08s">
+        <div class="tile-copy">
+          <span class="tile-kicker"><Icon name="chart" size={16} />Dashboard</span>
+          <h3 class="h3">AI use as a KPI.</h3>
+          <p class="body">
+            Usage across every feature, from how much AI is used to how many leaks DLP prevented. Ready for your next
+            management report.
+          </p>
+        </div>
+        <div class="dash">
+          <div class="kpis" aria-hidden="true">
+            <div class="kpi">
+              <span class="kpi-label">Prompts captured</span>
+              <span class="kpi-value">3,810</span>
+              <span class="kpi-delta">+8% vs. last quarter</span>
+            </div>
+            <div class="kpi">
+              <span class="kpi-label">Leaks prevented</span>
+              <span class="kpi-value">37</span>
+              <span class="kpi-delta kpi-delta--muted">IBAN, birth dates</span>
+            </div>
+            <div class="kpi">
+              <span class="kpi-label">Prompts coached</span>
+              <span class="kpi-value">412</span>
+              <span class="kpi-delta kpi-delta--muted">by 58 people</span>
+            </div>
+          </div>
+          <UsageBars />
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  .bento {
+    display: grid;
+    gap: 16px;
+    margin-top: clamp(48px, 6vw, 72px);
+  }
+  .tile {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    padding: 28px;
+    overflow: hidden;
+  }
+  .tile-copy {
+    display: grid;
+    gap: 10px;
+    max-width: 460px;
+  }
+  .tile-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+    font-size: 13.5px;
+    font-weight: 550;
+    color: var(--accent);
+  }
+  .tile .body {
+    font-size: 15.5px;
+  }
+
+  /* Coaching */
+  .coach {
+    display: grid;
+    gap: 12px;
+    margin-top: auto;
+  }
+  .coach-before,
+  .coach-after {
+    padding: 14px 16px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+  .coach-before {
+    background: var(--bg-subtle);
+  }
+  .coach-before p {
+    font-size: 14.5px;
+    color: var(--text-2);
+  }
+  .coach-after {
+    border-color: var(--accent-line);
+    background: linear-gradient(var(--accent-soft), var(--accent-soft)) padding-box;
+  }
+  .coach-after p {
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: var(--text);
+  }
+  .coach-label {
+    display: block;
+    margin-bottom: 4px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-3);
+  }
+  .coach-label--accent {
+    color: var(--accent);
+  }
+  .coach-tips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 20px;
+    padding: 2px 4px;
+  }
+  .coach-tips li {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--text-2);
+  }
+  .coach-tips :global(svg) {
+    color: var(--accent);
+  }
+
+  /* Library */
+  .lib {
+    display: grid;
+    margin-top: auto;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .lib li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    column-gap: 10px;
+    padding: 11px 14px;
+    font-size: 13.5px;
+  }
+  .lib li + li {
+    border-top: 1px solid var(--border);
+  }
+  .lib :global(svg) {
+    grid-row: span 2;
+    color: var(--text-3);
+  }
+  .lib li:first-child :global(svg) {
+    color: var(--accent);
+    fill: var(--accent-soft);
+  }
+  .lib-title {
+    font-weight: 500;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .lib-meta {
+    font-size: 12px;
+    color: var(--text-3);
+  }
+
+  /* History */
+  .hist {
+    display: grid;
+    gap: 10px;
+    margin-top: auto;
+  }
+  .hist-search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 38px;
+    padding: 0 12px;
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    font-size: 14px;
+  }
+  .hist-search :global(svg) {
+    color: var(--text-3);
+  }
+  .caret {
+    width: 1px;
+    height: 16px;
+    margin-left: -6px;
+    background: var(--text);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .caret {
+      animation: blink 1.1s steps(1) infinite;
+    }
+  }
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+  .hist-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .hist-filters {
+    gap: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .hist-chip {
+    position: relative;
+    padding: 4px 0 9px;
+    font-size: 12.5px;
+    color: var(--text-3);
+  }
+  .hist-chip.is-on {
+    color: var(--text);
+    font-weight: 560;
+  }
+  .hist-chip.is-on::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    border-radius: 1px;
+    background: var(--text);
+  }
+  .hist-results {
+    display: grid;
+    gap: 6px;
+  }
+  .hist-check.hist-check--off {
+    border: 1px solid var(--border-strong);
+    background: #fff;
+  }
+  .hist-results li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    background: var(--bg-subtle);
+    font-size: 13.5px;
+  }
+  .hist-results em {
+    font-style: normal;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-radius: 3px;
+    padding: 0 2px;
+  }
+  .hist-check {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+    background: var(--text);
+    color: #fff;
+  }
+  .hist-p {
+    margin-left: auto;
+    font-size: 12px;
+    color: var(--text-3);
+  }
+  .hist-export {
+    justify-self: end;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 32px;
+    padding: 0 12px;
+    border-radius: 7px;
+    background: var(--text);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  /* Dashboard */
+  .dash {
+    display: grid;
+    gap: 22px;
+    margin-top: auto;
+  }
+  .kpis {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+  .kpi {
+    display: grid;
+    gap: 2px;
+    padding: 14px 16px;
+  }
+  .kpi + .kpi {
+    border-left: 1px solid var(--border);
+  }
+  .kpi-label {
+    font-size: 12px;
+    color: var(--text-2);
+  }
+  .kpi-value {
+    font-size: clamp(22px, 2.4vw, 30px);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+  }
+  .kpi-delta {
+    font-size: 12px;
+    color: var(--accent);
+  }
+  .kpi-delta--muted {
+    color: var(--text-3);
+  }
+  @media (max-width: 519px) {
+    .kpi {
+      padding: 12px;
+    }
+    .kpi-delta {
+      display: none;
+    }
+  }
+
+  @media (min-width: 900px) {
+    .bento {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+    .tile--coach {
+      grid-column: span 3;
+    }
+    .tile--library {
+      grid-column: span 2;
+    }
+    .tile--history {
+      grid-column: span 2;
+    }
+    .tile--dash {
+      grid-column: span 3;
+    }
+    .tile {
+      padding: 32px;
+    }
+  }
+</style>

@@ -1,0 +1,189 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../site';
+
+const faqs = [
+  {
+    q: 'Is this a way to monitor employees?',
+    a: 'That’s not what it’s for. ClarAI records the prompts people send to AI tools while capture is switched on, and the app always shows whether it is. The AI’s replies are never stored. The record also protects employees, because they can show what they asked for. If you have a works council, involve it early.',
+  },
+  {
+    q: 'What changes for my team day to day?',
+    a: 'Very little. ClarAI is a desktop app that runs alongside tools like ChatGPT, Claude, Copilot and Gemini, so people keep working the way they do now. They notice it when a message contains confidential data, or when they want help with a prompt.',
+  },
+  {
+    q: 'What do I have to decide before we start?',
+    a: 'Two things: what counts as confidential in your company, for example IBANs or birth dates, and what happens when it turns up in a message. ClarAI can block it, warn the person or ask a manager to approve it.',
+  },
+  {
+    q: 'Does ClarAI make us compliant with the EU AI Act?',
+    a: 'Not on its own. ClarAI gives you records, controls and coaching that help you show responsible AI use. Compliance also depends on your own processes, so we recommend reviewing your situation with a legal adviser.',
+  },
+  {
+    q: 'We already have an AI policy. Why do we need this?',
+    a: 'A policy says what should happen. ClarAI helps it happen in daily work, and gives you something to show when a client or auditor asks whether it does.',
+  },
+  {
+    q: 'How can we try it?',
+    a: 'Book a demo, or apply for the pilot and use ClarAI in one team’s daily work for a few weeks. We’d like to hear what helps and what doesn’t.',
+  },
+];
+---
+
+<section class="section section--subtle faq" id="faq">
+  <div class="container faq-grid">
+    <div class="faq-head reveal">
+      <div class="section-head">
+        <h2 class="h2">Before you decide.</h2>
+      </div>
+      <p class="body faq-contact">
+        Something else on your mind? Write to us at
+        <a class="link" href={`mailto:${site.email}`}>{site.email}</a>
+      </p>
+    </div>
+
+    <div class="faq-list reveal" style="--delay: 0.08s" data-faq>
+      {
+        faqs.map((item, i) => (
+          <div class="faq-item">
+            <h3>
+              <button
+                type="button"
+                class="faq-q"
+                aria-expanded="false"
+                aria-controls={`faq-a-${i}`}
+                id={`faq-q-${i}`}
+              >
+                <span>{item.q}</span>
+                <span class="faq-icon">
+                  <Icon name="plus" size={18} />
+                </span>
+              </button>
+            </h3>
+            <div class="faq-a" id={`faq-a-${i}`} role="region" aria-labelledby={`faq-q-${i}`}>
+              <div>
+                <p>{item.a}</p>
+              </div>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq-grid {
+    display: grid;
+    gap: 48px;
+  }
+  .faq-contact {
+    margin-top: 24px;
+    max-width: 340px;
+    font-size: 15.5px;
+  }
+
+  .faq-list {
+    border-top: 1px solid var(--border-strong);
+  }
+  .faq-item {
+    border-bottom: 1px solid var(--border);
+  }
+  .faq-item h3 {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+  .faq-q {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    width: 100%;
+    padding: 24px 0;
+    text-align: left;
+    font-size: clamp(19px, 1.9vw, 25px);
+    font-weight: 560;
+    letter-spacing: -0.026em;
+    line-height: 1.35;
+    color: var(--text);
+    transition: color 0.18s ease;
+  }
+  .faq-q:hover {
+    color: var(--text-2);
+  }
+  .faq-icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    color: var(--text-2);
+    transition:
+      transform 0.3s var(--ease),
+      background-color 0.2s ease,
+      border-color 0.2s ease;
+  }
+  .faq-q:hover .faq-icon {
+    border-color: var(--border-strong);
+    background: var(--bg-subtle);
+  }
+  .faq-a {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows 0.35s var(--ease),
+      opacity 0.3s ease;
+  }
+  .faq-a > div {
+    overflow: hidden;
+  }
+  .faq-a p {
+    padding: 0 56px 26px 0;
+    max-width: 68ch;
+    color: var(--text-2);
+    font-size: 16px;
+  }
+  .faq-item.is-open .faq-a {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+  .faq-item.is-open .faq-icon {
+    transform: rotate(45deg);
+    background: var(--text);
+    border-color: var(--text);
+    color: #fff;
+  }
+
+  /* Without JS, show every answer */
+  :global(html:not(.js)) .faq-a {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+
+  @media (min-width: 1024px) {
+    .faq-grid {
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+      gap: 96px;
+      align-items: start;
+    }
+    .faq-head {
+      position: sticky;
+      top: 120px;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-faq] .faq-q').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.faq-item');
+      if (!item) return;
+      const open = !item.classList.contains('is-open');
+      item.classList.toggle('is-open', open);
+      btn.setAttribute('aria-expanded', String(open));
+    });
+  });
+</script>

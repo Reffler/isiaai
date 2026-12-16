@@ -1,0 +1,65 @@
+---
+/** The AI tools ClarAI works alongside. */
+import { providerLogos } from '../provider-logos';
+
+interface Props {
+  label: string;
+}
+const { label } = Astro.props;
+
+const providers = [
+  { name: 'ChatGPT', logo: providerLogos.openai },
+  { name: 'Claude', logo: providerLogos.claude },
+  { name: 'Microsoft Copilot', logo: providerLogos.copilot },
+  { name: 'Gemini', logo: providerLogos.gemini },
+];
+---
+
+<div class="providers">
+  <p class="providers-label">{label}</p>
+  <ul class="providers-list">
+    {
+      providers.map((p) => (
+        <li class="provider">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" fill-rule="evenodd" aria-hidden="true" set:html={p.logo} />
+          {p.name}
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<style>
+  .providers {
+    display: grid;
+    justify-items: center;
+    gap: 22px;
+    margin-top: clamp(48px, 6vw, 72px);
+    text-align: center;
+  }
+  .providers-label {
+    font-size: 14px;
+    color: var(--text-3);
+  }
+  .providers-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 14px 40px;
+    font-size: clamp(17px, 1.8vw, 21px);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    color: var(--text-3);
+  }
+  .provider {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .provider svg {
+    flex: none;
+    width: 1.15em;
+    height: 1.15em;
+  }
+</style>

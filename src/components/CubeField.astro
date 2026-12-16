@@ -1,0 +1,179 @@
+---
+/**
+ * A landscape of logo cubes, drawn on a canvas.
+ * - "light": pale cubes; a slow light crosses them and everything it touches turns to full colour.
+ *   The pointer carries a second light. (How AI is used becomes visible.)
+ * - "one": a whole field of pale cubes and a single lit one. (Start with one team.)
+ * Pauses off-screen. With reduced motion it draws one still frame.
+ */
+interface Props {
+  mode: 'light' | 'one';
+  class?: string;
+}
+const { mode, class: className } = Astro.props;
+---
+
+<canvas class:list={['cubes', className]} data-cubes={mode} aria-hidden="true"></canvas>
+
+<style>
+  .cubes {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+</style>
+
+<script>
+  type RGB = [number, number, number];
+  const hex = (h: string): RGB => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)) as RGB;
+  // Three faces each: top, left, right
+  const PALE = ['#ffffff', '#b9ece1', '#8fd6c8'].map(hex);
+  const LIT = ['#6ee7d5', '#17b8a6', '#0b4f48'].map(hex);
+  const mix = (a: RGB, b: RGB, t: number) =>
+    `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * t)).join(',')})`;
+  const smooth = (t: number) => {
+    const x = Math.min(1, Math.max(0, t));
+    return x * x * (3 - 2 * x);
+  };
+  // Stable pseudo-random value per cube, for ragged edges and small differences
+  const noise = (i: number, j: number) => {
+    const s = Math.sin(i * 127.1 + j * 311.7) * 43758.5453;
+    return s - Math.floor(s);
+  };
+
+  document.querySelectorAll<HTMLCanvasElement>('[data-cubes]').forEach((canvas) => {
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    const one = canvas.dataset.cubes === 'one';
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    interface Cube { x: number; y: number; n: number; level: number; only: boolean }
+    let cubes: Cube[] = [];
+    let w = 0;
+    let h = 0;
+    let a = 40; // half width of a cube's top face
+    let b = 23; // half height
+    const pointer = { x: -9999, y: -9999, on: 0, target: 0 };
+
+    const layout = () => {
+      const rect = canvas.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      w = rect.width;
+      h = rect.height;
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      a = one ? Math.max(30, Math.min(58, w / 22)) : Math.max(28, Math.min(56, w / 13));
+      b = a * 0.575;
+
+      const narrow = w < 600;
+      const stacked = window.innerWidth < 900; // the field sits below the text, so its top must not be cut off
+      cubes = [];
+      const cols = Math.ceil(w / a) + 4;
+      const rows = Math.ceil(h / b) + 6;
+      for (let r = -2; r < rows; r++) {
+        for (let c = -2; c < cols; c++) {
+          if ((r + c) % 2) continue; // every other position makes the isometric lattice
+          const x = c * a;
+          const y = r * b;
+          const n = noise(c, r);
+          if (one) {
+            if (y < h * 0.36 + (n - 0.5) * b * 3) continue;
+          } else {
+            // Keeps clear of the headline, reaches left below it and breaks off raggedly
+            const edge = narrow ? w * 0.1 : w * (0.4 - 0.2 * smooth((y / h - 0.66) / 0.3));
+            if (x - a < edge + (n - 0.5) * a * 3 || y < (stacked ? h * 0.46 - (x / w) * h * 0.08 : h * 0.3 - (x / w) * h * 0.3) + n * b * 3) continue;
+          }
+          // Terrain: stacks of different heights, in half-cube steps
+          const hill = 0.5 + 0.5 * Math.sin(c * 0.55 + 1.2) * Math.cos(r * 0.31 - 0.4);
+          const level = Math.round((hill * 1.5 + noise(r, c) * 2.1) * (one ? 0.7 : 1.15)) / 2;
+          cubes.push({ x, y, n, level, only: false });
+        }
+      }
+      if (one && cubes.length) {
+        // The one lit cube: near the golden section, in the front half
+        const tx = w * (w < 700 ? 0.5 : 0.64);
+        const ty = h * 0.62;
+        cubes.reduce((m, q) => (Math.hypot(q.x - tx, q.y - ty) < Math.hypot(m.x - tx, m.y - ty) ? q : m)).only = true;
+      }
+    };
+
+    const face = (points: number[][], color: string) => {
+      ctx.beginPath();
+      points.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
+      ctx.closePath();
+      ctx.fillStyle = color;
+      ctx.strokeStyle = color; // closes hairline seams between faces
+      ctx.lineWidth = 0.7;
+      ctx.fill();
+      ctx.stroke();
+    };
+
+    const draw = (t: number) => {
+      ctx.clearRect(0, 0, w, h);
+      pointer.on += (pointer.target - pointer.on) * 0.06;
+      // The light wanders along a slow loop
+      const lx = w * (0.66 + 0.26 * Math.sin(t * 0.33));
+      const ly = h * (0.56 + 0.3 * Math.sin(t * 0.47 + 1));
+      const reach = Math.max(w, h) * 0.36;
+
+      for (const q of cubes) {
+        const wave = Math.sin(q.x * 0.009 + t * 0.9) * Math.cos(q.y * 0.011 - t * 0.6);
+        const near = smooth(1 - Math.hypot(q.x - pointer.x, (q.y - pointer.y) * 1.5) / (a * 4.2)) * pointer.on;
+        let lit: number;
+        let lift: number;
+        if (one) {
+          lit = q.only ? 1 : near * 0.16;
+          lift = q.only ? a * (2.5 + 0.1 * Math.sin(t * 1.4)) : a * (q.level + 0.08 * wave + 0.4 * near);
+        } else {
+          const glow = smooth(1.12 - Math.hypot(q.x - lx, (q.y - ly) * 1.25) / reach - q.n * 0.22);
+          lit = Math.max(glow, near);
+          lift = a * (q.level + 0.14 * wave + 0.55 * lit);
+        }
+        const y = q.y - lift;
+        const d = a * 1.15 + lift; // side length, so raised cubes keep their footing
+        const { x } = q;
+        face([[x - a, y], [x, y + b], [x, y + b + d], [x - a, y + d]], mix(PALE[1], LIT[1], lit));
+        face([[x + a, y], [x, y + b], [x, y + b + d], [x + a, y + d]], mix(PALE[2], LIT[2], lit));
+        face([[x, y - b], [x + a, y], [x, y + b], [x - a, y]], mix(PALE[0], LIT[0], lit));
+      }
+    };
+
+    let raf = 0;
+    let visible = false;
+    const START = 4; // a good-looking moment for the first and the still frame
+    const t0 = performance.now();
+    const loop = (now: number) => {
+      draw(START + (now - t0) / 1000);
+      raf = visible && !still.matches ? requestAnimationFrame(loop) : 0;
+    };
+    const wake = () => {
+      if (!raf && visible) {
+        if (still.matches) draw(START);
+        else raf = requestAnimationFrame(loop);
+      }
+    };
+
+    layout();
+    draw(START);
+    new ResizeObserver(() => {
+      layout();
+      draw(START + (still.matches ? 0 : (performance.now() - t0) / 1000));
+    }).observe(canvas);
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      wake();
+    }).observe(canvas);
+    still.addEventListener('change', wake);
+
+    const area = canvas.closest('section') ?? canvas;
+    area.addEventListener('pointermove', (e) => {
+      const r = canvas.getBoundingClientRect();
+      pointer.x = (e as PointerEvent).clientX - r.left;
+      pointer.y = (e as PointerEvent).clientY - r.top;
+      pointer.target = 1;
+    });
+    area.addEventListener('pointerleave', () => (pointer.target = 0));
+  });
+</script>

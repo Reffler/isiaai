@@ -1,0 +1,212 @@
+---
+/**
+ * The situation every leader is in: forbid AI, ignore it, or lead it.
+ * Three full-width lanes in one drawing language: the same five people set off from the left,
+ * and what happens to their paths is the point.
+ */
+const starts = [25, 50, 75, 100, 125];
+
+const lanes = [
+  {
+    id: 'forbid',
+    title: 'Forbid it',
+    text: 'People who find AI useful often keep using it, on private accounts you can’t see.',
+    lines: [25, 50, 75].map((y) => `M8 ${y} H290`),
+    // some quietly go round the wall
+    detours: ['M8 100 C180 100 220 124 310 124 S470 64 632 58', 'M8 125 C190 125 230 139 310 139 S480 104 632 96'],
+  },
+  {
+    id: 'ignore',
+    title: 'Look away',
+    text: 'A few people get very good at it. Nobody knows what was shared, or how the work was made.',
+    lines: [
+      'M8 25 C190 25 190 118 350 100 S540 22 632 12',
+      'M8 50 C160 50 240 10 352 26 S510 134 632 116',
+      'M8 75 C190 75 220 142 372 126 S530 66 632 84',
+      'M8 100 C160 100 220 36 340 60 S510 124 632 140',
+      'M8 125 C190 125 260 66 372 84 S540 60 632 44',
+    ],
+    detours: [],
+  },
+  {
+    id: 'lead',
+    title: 'Lead it',
+    text: 'Everyone can use AI. You know how it’s used, confidential data is protected and people keep getting better.',
+    lines: starts.map((y, i) => `M8 ${y} C150 ${y} 180 ${51 + i * 12} 290 ${51 + i * 12} H632`),
+    detours: [],
+  },
+];
+---
+
+<section class="crossroads">
+  <div class="container">
+    <h2 class="h2 crossroads-title reveal">
+      Your people already work with AI. <span>You have three options.</span>
+    </h2>
+  </div>
+
+  <ul class="lanes">
+    {
+      lanes.map((lane) => (
+        <li class={`lane lane--${lane.id} reveal`}>
+          <div class="container lane-inner">
+            <h3>{lane.title}</h3>
+            <svg viewBox="0 0 640 150" aria-hidden="true">
+              {lane.lines.map((d, i) => (
+                <>
+                  <path class="ln" d={d} />
+                  {lane.id !== 'forbid' && (
+                    <path class="dot" pathLength="1" d={d} style={`--d:${[0, 1.3, 0.5, 2.2, 1.7][i]}s;--t:${lane.id === 'lead' ? 5 : [5, 7, 5.6, 7.6, 6.2][i]}s`} />
+                  )}
+                </>
+              ))}
+              {lane.detours.map((d, i) => (
+                <>
+                  <path class="ln dashed" d={d} />
+                  <path class="dot" pathLength="1" d={d} style={`--d:${i * 2}s;--t:6.5s`} />
+                </>
+              ))}
+              {lane.id === 'forbid' && <rect class="wall" x="298" y="6" width="14" height="104" rx="2" />}
+              {lane.id === 'lead' && (
+                <>
+                  <rect class="gate" x="296" y="33" width="46" height="84" rx="12" />
+                  <path class="gate-check" d="M309 76 l7 7 l13 -14.5" />
+                </>
+              )}
+              {starts.map((y) => <circle class="start" cx="8" cy={y} r="5" />)}
+            </svg>
+            <p>{lane.text}</p>
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .crossroads {
+    padding-top: var(--section-y);
+  }
+  .crossroads-title {
+    max-width: 12.5em;
+  }
+  .crossroads-title span {
+    display: block;
+    color: var(--text-4);
+  }
+  .lanes {
+    margin-top: clamp(40px, 5vw, 64px);
+  }
+  .lane {
+    --line: var(--text);
+    --fill: #fff;
+    border-top: 1px solid var(--border-strong);
+  }
+  .lane-inner {
+    display: grid;
+    gap: 24px;
+    padding-block: 40px;
+  }
+  .lane h3 {
+    font-size: clamp(40px, 4.6vw, 68px);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.05em;
+    white-space: nowrap;
+  }
+  .lane p {
+    max-width: 30em;
+    font-size: 17px;
+    line-height: 1.5;
+    color: var(--text-2);
+    text-wrap: pretty;
+  }
+  .lane svg {
+    width: 100%;
+    overflow: visible;
+  }
+  .lane--lead {
+    --line: #fff;
+    --fill: var(--accent);
+    border-color: var(--accent);
+    background: var(--accent);
+    color: #fff;
+  }
+  .lane--lead h3 {
+    color: #fff;
+  }
+  .lane--lead p {
+    color: #e0f5f1;
+  }
+
+  .ln,
+  .dot {
+    fill: none;
+    stroke: var(--line);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .dashed {
+    stroke: var(--text-4);
+    stroke-dasharray: 4 6;
+  }
+  .wall {
+    fill: var(--text);
+  }
+  .start {
+    fill: var(--fill);
+    stroke: var(--line);
+    stroke-width: 2;
+  }
+  .gate {
+    fill: #fff;
+  }
+  .gate-check {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* Someone travelling along a path: a zero-length dash with round caps */
+  .dot {
+    display: none;
+    stroke-width: 10;
+    stroke-dasharray: 0.0001 2;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .dot {
+      display: block;
+      opacity: 0;
+      animation: travel var(--t) cubic-bezier(0.4, 0.1, 0.5, 0.95) var(--d) infinite;
+    }
+  }
+  @keyframes travel {
+    0% {
+      stroke-dashoffset: 0;
+      opacity: 0;
+    }
+    8%,
+    88% {
+      opacity: 1;
+    }
+    100% {
+      stroke-dashoffset: -1;
+      opacity: 0;
+    }
+  }
+
+  @media (min-width: 1000px) {
+    .lane-inner {
+      grid-template-columns: 330px minmax(0, 1fr) 270px;
+      gap: 56px;
+      align-items: center;
+      padding-block: 44px;
+    }
+    .lane--lead .lane-inner {
+      padding-block: 72px;
+    }
+  }
+</style>

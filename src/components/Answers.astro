@@ -1,0 +1,145 @@
+---
+import Icon from './Icon.astro';
+import EUActDocument from './EUActDocument.astro';
+import { base } from '../site';
+
+const rows = [
+  {
+    q: 'Where do you use AI?',
+    a: 'You open the record and show it: which tools, for which work, since when. Search it, filter it and export what they need.',
+  },
+  {
+    q: 'How do we know that’s accurate?',
+    a: 'Every entry is sealed the moment it’s recorded. If anyone changes a single character later, the check fails.',
+    link: { label: 'Try it yourself', href: `${base}product/#verify` },
+  },
+  {
+    q: 'What do you do for AI literacy?',
+    a: 'Article 4 of the EU AI Act expects companies to take measures that help their staff use AI well. Coaching on real, everyday prompts is one you can point to.',
+  },
+  {
+    q: 'What happens with personal data?',
+    a: 'You define what’s confidential. Messages that contain it are held before they reach an AI provider.',
+  },
+];
+---
+
+<section class="section section--subtle" id="answers">
+  <div class="container">
+    <div class="answers-head">
+      <h2 class="h2 reveal">Have the answer before anyone asks.</h2>
+      <p class="lead reveal" style="--delay: 0.08s">
+        Clients, auditors and regulators are starting to ask how companies use AI. With ClarAI you don’t have to
+        reconstruct anything. The answer builds up while your team works.
+      </p>
+    </div>
+
+    <div class="answers-body">
+      <div class="answers-doc reveal">
+        <EUActDocument />
+      </div>
+      <dl class="qa">
+        {
+          rows.map((row) => (
+            <div class="qa-row reveal">
+              <dt>{row.q}</dt>
+              <dd>
+                {row.a}
+                {row.link && (
+                  <a class="qa-link" href={row.link.href}>
+                    {row.link.label}
+                    <Icon name="arrow-right" size={15} />
+                  </a>
+                )}
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+
+    <p class="answers-note">
+      ClarAI supports your work on the EU AI Act. It doesn’t replace legal advice for your situation.
+    </p>
+  </div>
+</section>
+
+<style>
+  .answers-head {
+    display: grid;
+    gap: 24px;
+    align-items: end;
+  }
+  .answers-body {
+    display: grid;
+    gap: 40px;
+    margin-top: clamp(40px, 5vw, 72px);
+  }
+  .answers-doc {
+    padding: 8px 12px;
+  }
+  .qa-row {
+    padding: 36px 0;
+    border-top: 1px solid var(--border-strong);
+  }
+  .qa-row dt {
+    font-size: clamp(27px, 3.3vw, 46px);
+    font-weight: 590;
+    line-height: 1.06;
+    letter-spacing: -0.042em;
+    text-wrap: balance;
+  }
+  .qa-row dd {
+    max-width: 34em;
+    margin-top: 16px;
+    font-size: 18px;
+    line-height: 1.55;
+    color: var(--text-2);
+    text-wrap: pretty;
+  }
+  .qa-link {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: fit-content;
+    margin-top: 10px;
+    font-size: 15px;
+    font-weight: 550;
+    color: var(--accent);
+  }
+  .qa-link :global(svg) {
+    transition: transform 0.2s var(--ease);
+  }
+  .qa-link:hover :global(svg) {
+    transform: translateX(3px);
+  }
+
+  .answers-note {
+    margin-top: 32px;
+    font-size: 14px;
+    color: var(--text-3);
+  }
+
+  @media (min-width: 1000px) {
+    .answers-head {
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: 80px;
+    }
+    .answers-body {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+      gap: 96px;
+    }
+    /* The regulation stays put while the questions come past */
+    .answers-doc {
+      position: sticky;
+      top: calc(var(--nav-h) + 40px);
+      align-self: start;
+    }
+    .qa-row {
+      padding: 40px 0 46px;
+    }
+    .answers-note {
+      text-align: right;
+    }
+  }
+</style>

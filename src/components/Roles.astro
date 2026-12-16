@@ -1,0 +1,125 @@
+---
+/** What changes, told separately for the two people this site is for. */
+const roles = [
+  {
+    role: 'Managing directors',
+    question: 'If something went wrong with AI here, would I even know?',
+    changes: [
+      { was: 'You hear about a data slip after it happened.', now: 'It’s held before it leaves the company.' },
+      { was: 'You have an AI policy, and hope people follow it.', now: 'You have a record that shows how AI is used.' },
+      { was: 'AI is a cost line and a gut feeling.', now: 'AI is a figure in your management report.' },
+    ],
+  },
+  {
+    role: 'Team leads',
+    question: 'How do I get everyone good at this without policing them?',
+    changes: [
+      { was: 'Two people fly, the rest have given up.', now: 'Everyone gets coaching on their own prompts.' },
+      { was: 'You answer for work you can’t explain.', now: 'You can show what AI was asked to do, and when.' },
+      { was: 'You’re the one saying “better not”.', now: 'You say “go ahead”, and the guardrails do the rest.' },
+    ],
+  },
+];
+---
+
+<section class="roles" id="leaders" aria-labelledby="leaders-title">
+  <h2 class="sr-only" id="leaders-title">What changes for you</h2>
+  {
+    roles.map((r, i) => (
+      <article class={`role role--${i}`}>
+        <h3 class="role-name reveal">{r.role}</h3>
+        <p class="role-q reveal">“{r.question}”</p>
+        <ul class="changes reveal-stagger">
+          {r.changes.map((c) => (
+            <li>
+              <p class="was">
+                <span class="sr-only">Today: </span>
+                {c.was}
+              </p>
+              <p class="now">
+                <span class="sr-only">With ClarAI: </span>
+                {c.now}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </article>
+    ))
+  }
+</section>
+
+<style>
+  .roles {
+    display: grid;
+  }
+  .role {
+    --fg: #fff;
+    --soft: #9aa8a5;
+    --rule: rgba(255, 255, 255, 0.18);
+    display: grid;
+    align-content: start;
+    padding: clamp(64px, 7vw, 100px) var(--gutter);
+    background: var(--bg-dark);
+    color: var(--fg);
+  }
+  .role--1 {
+    --fg: var(--bg-dark);
+    --soft: #4d6a64;
+    --rule: rgba(10, 20, 18, 0.2);
+    background: var(--mint-2);
+  }
+  .role-name {
+    font-size: clamp(42px, 5.2vw, 78px);
+    font-weight: 600;
+    line-height: 0.95;
+    letter-spacing: -0.052em;
+    color: inherit;
+  }
+  .role-q {
+    max-width: 18em;
+    margin-top: 28px;
+    font-size: clamp(20px, 1.9vw, 26px);
+    font-weight: 450;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  .changes {
+    margin-top: clamp(36px, 4vw, 56px);
+  }
+  .changes li {
+    display: grid;
+    gap: 8px;
+    padding: 24px 0;
+    border-top: 1px solid var(--rule);
+  }
+  .was {
+    font-size: 16px;
+    color: var(--soft);
+    text-decoration: line-through;
+    text-decoration-thickness: 1px;
+  }
+  .now {
+    font-size: clamp(21px, 2vw, 28px);
+    font-weight: 570;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+
+  @media (min-width: 900px) {
+    .roles {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: auto auto 1fr;
+    }
+    /* Share rows, so both lists start on the same line */
+    .role {
+      grid-row: span 3;
+      grid-template-rows: subgrid;
+      padding-inline: var(--edge) 64px;
+    }
+    .role--1 {
+      padding-inline: 64px var(--edge);
+    }
+  }
+</style>

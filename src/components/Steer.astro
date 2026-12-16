@@ -1,0 +1,180 @@
+---
+/** AI use as figures a managing director can report. The bars run from edge to edge. */
+import { sample } from '../site';
+
+const figures = [
+  { value: '3,810', label: 'prompts this quarter', meaning: 'How much AI is part of daily work' },
+  { value: '37', label: 'messages stopped', meaning: 'Data that didn’t reach an AI provider' },
+  { value: '412', label: 'prompts coached', meaning: 'How actively people are learning' },
+];
+const top = Math.max(...sample.weeks);
+---
+
+<section class="steer">
+  <div class="container steer-inner">
+    <h2 class="h2 reveal">Talk about AI in numbers, not impressions.</h2>
+    <p class="steer-lead reveal" style="--delay: 0.08s">
+      Is it catching on? Is it safe? Are people improving? Take the figures into your next management meeting and decide
+      what to do next.
+    </p>
+    <dl class="figures reveal" style="--delay: 0.14s">
+      {
+        figures.map((f) => (
+          <div>
+            <dt>
+              <b>{f.value}</b>
+              {f.label}
+            </dt>
+            <dd>{f.meaning}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+
+  <figure class="skyline reveal">
+    <figcaption>Prompts per week, sample data</figcaption>
+    <ol>
+      {
+        sample.weeks.map((v, i) => (
+          <li style={`--h:${((v / top) * 100).toFixed(1)}%;--i:${i}`} aria-label={`Week ${i + 1}: ${v} prompts`}>
+            <span aria-hidden="true">{v}</span>
+          </li>
+        ))
+      }
+    </ol>
+  </figure>
+</section>
+
+<style>
+  .steer {
+    position: relative;
+    padding-top: var(--section-y);
+    background: var(--teal-deep);
+    color: #fff;
+    overflow: hidden;
+  }
+  .steer-inner {
+    position: relative;
+    z-index: 1;
+  }
+  .steer .h2 {
+    max-width: 9em;
+    color: #fff;
+  }
+  .steer-lead {
+    max-width: 27em;
+    margin-top: 28px;
+    font-size: clamp(17px, 1.5vw, 19px);
+    line-height: 1.55;
+    color: #c2ddd8;
+    text-wrap: pretty;
+  }
+  .figures {
+    display: grid;
+    gap: 24px;
+    margin-top: 44px;
+  }
+  .figures dt {
+    font-size: 16px;
+    font-weight: 500;
+  }
+  .figures b {
+    display: block;
+    font-size: clamp(44px, 4.4vw, 64px);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.055em;
+    color: var(--mint-2);
+  }
+  .figures dd {
+    margin-top: 2px;
+    font-size: 15px;
+    color: #a9cbc5;
+  }
+
+  .skyline {
+    margin-top: 48px;
+  }
+  .skyline figcaption {
+    padding-inline: var(--edge);
+    margin-bottom: 20px;
+    font-size: 14px;
+    color: #a9cbc5;
+  }
+  .skyline ol {
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+    height: 240px;
+  }
+  .skyline li {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    height: var(--h);
+    padding-top: 14px;
+    background: #17665c;
+    transform-origin: bottom;
+    transition:
+      background-color 0.2s ease,
+      transform 0.9s var(--ease) calc(var(--i) * 45ms);
+  }
+  .skyline li:hover {
+    background: var(--accent);
+  }
+  .skyline li:last-child {
+    background: var(--teal);
+    color: var(--bg-dark);
+  }
+  .skyline span {
+    display: none;
+    font-size: 15px;
+    font-weight: 560;
+    font-variant-numeric: tabular-nums;
+  }
+  .skyline li:last-child span {
+    display: block;
+  }
+  @media (max-width: 599px) {
+    .skyline li:last-child span {
+      font-size: 11px;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js) .skyline:not(.is-visible) li {
+      transform: scaleY(0);
+    }
+  }
+
+  @media (min-width: 600px) {
+    .figures {
+      grid-template-columns: repeat(3, auto);
+      justify-content: start;
+      gap: 56px;
+    }
+    .figures dd {
+      max-width: 11em;
+      line-height: 1.4;
+    }
+    .skyline span {
+      display: block;
+    }
+  }
+  @media (min-width: 1100px) {
+    /* The bars rise on the right, into the space the text leaves free */
+    .skyline {
+      position: relative;
+      margin-top: -70px;
+    }
+    .skyline figcaption {
+      position: absolute;
+      right: 0;
+      top: -44px;
+      margin: 0;
+    }
+    .skyline ol {
+      height: 470px;
+    }
+  }
+</style>

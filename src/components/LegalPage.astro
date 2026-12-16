@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+
+interface Props {
+  title: string;
+  heading: string;
+  overline: string;
+}
+const { title, heading, overline } = Astro.props;
+---
+
+<Base title={`${title} · ISIaAI`} description={`${title} of ISIaAI, the company behind ClarAI.`}>
+  <section class="section legal">
+    <div class="container legal-inner">
+      <h1 class="h2">{heading}</h1>
+      <div class="legal-body">
+        <slot />
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .legal-inner {
+    display: grid;
+    gap: 20px;
+    max-width: 760px;
+  }
+  .legal-body {
+    margin-top: 24px;
+    padding-top: 32px;
+    border-top: 1px solid var(--border);
+    color: var(--text-2);
+  }
+  .legal-body :global(h2) {
+    margin: 32px 0 8px;
+    font-size: 20px;
+    letter-spacing: -0.015em;
+  }
+  .legal-body :global(p + p) {
+    margin-top: 12px;
+  }
+  .legal-body :global(a) {
+    color: var(--text);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+</style>

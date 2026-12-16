@@ -1,0 +1,149 @@
+---
+/** Weekly usage as bars (sample data). Hover or focus a bar for its value. */
+import { sample } from '../site';
+
+interface Props {
+  height?: number;
+  caption?: string;
+  /** Purely illustrative use: hide from assistive tech and remove from tab order. */
+  decorative?: boolean;
+}
+const { height = 120, caption = 'Prompts captured per week', decorative = false } = Astro.props;
+const { weeks, scale } = sample;
+const last = weeks.length - 1;
+---
+
+<figure class="bars-fig" aria-hidden={decorative ? 'true' : undefined}>
+  <figcaption class="bars-cap">
+    <span>{caption}</span>
+    <span class="bars-sample">Sample data</span>
+  </figcaption>
+  <div class="bars" role={decorative ? undefined : 'list'} style={`height:${height}px`}>
+    <span class="bars-grid" aria-hidden="true"><i></i><i></i><i></i></span>
+    {
+      weeks.map((v, i) => (
+        <span
+          class:list={['bar', { 'bar--last': i === last }]}
+          style={`--h:${(v / scale) * 100}%;--i:${i}`}
+          {...(decorative ? {} : { role: 'listitem', tabindex: 0, 'aria-label': `Week ${i + 1}: ${v} prompts` })}
+        >
+          <span class="bar-tip">
+            <b>{v}</b> prompts · week {i + 1}
+          </span>
+          {i === last && <span class="bar-value">{v}</span>}
+        </span>
+      ))
+    }
+  </div>
+</figure>
+
+<style>
+  .bars-fig {
+    display: grid;
+    gap: 12px;
+  }
+  .bars-cap {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12.5px;
+    color: var(--text-2);
+  }
+  .bars-sample {
+    color: var(--text-3);
+  }
+  .bars {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    gap: 2px;
+    border-bottom: 1px solid var(--border-strong);
+  }
+  .bars-grid {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    pointer-events: none;
+  }
+  .bars-grid i {
+    height: 1px;
+    background: #f0f0f3;
+  }
+  .bar {
+    position: relative;
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    height: 100%;
+    outline: none;
+  }
+  .bar::before {
+    content: '';
+    width: 100%;
+    max-width: 24px;
+    height: var(--h);
+    border-radius: 4px 4px 0 0;
+    background: #bfe1da;
+    transition:
+      background-color 0.15s ease,
+      transform 0.7s var(--ease) calc(var(--i, 0) * 35ms);
+    transform-origin: bottom;
+  }
+  .bar--last::before {
+    background: var(--accent);
+  }
+  .bar:hover::before,
+  .bar:focus-visible::before {
+    background: var(--accent-hover);
+  }
+  .bar-value {
+    position: absolute;
+    bottom: calc(var(--h) + 6px);
+    font-size: 12px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--text);
+  }
+  .bar-tip {
+    position: absolute;
+    bottom: calc(var(--h) + 10px);
+    z-index: 2;
+    padding: 6px 9px;
+    border-radius: 6px;
+    background: var(--text);
+    color: #fff;
+    font-size: 12px;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateY(4px);
+    pointer-events: none;
+    transition:
+      opacity 0.15s ease,
+      transform 0.15s ease;
+  }
+  .bar-tip b {
+    font-weight: 600;
+  }
+  .bar:hover .bar-tip,
+  .bar:focus-visible .bar-tip {
+    opacity: 1;
+    transform: none;
+  }
+  .bar:hover .bar-value,
+  .bar:focus-visible .bar-value {
+    opacity: 0;
+  }
+  .bar:nth-child(-n + 5) .bar-tip {
+    left: 0;
+  }
+  .bar:nth-last-child(-n + 3) .bar-tip {
+    right: 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js .reveal:not(.is-visible)) .bar::before {
+      transform: scaleY(0);
+    }
+  }
+</style>

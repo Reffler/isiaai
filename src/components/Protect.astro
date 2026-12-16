@@ -1,0 +1,218 @@
+---
+/** One careless message at full size. Choose the rule and watch what happens to the confidential parts. */
+import Icon from './Icon.astro';
+
+const modes = [
+  { id: 'block', label: 'Block it', text: 'The message is stopped. The person takes out the confidential data and tries again.' },
+  { id: 'warn', label: 'Warn', text: 'The person sees a warning and can still decide to send it.' },
+  { id: 'approve', label: 'Ask a manager', text: 'The message waits until someone responsible approves it.' },
+] as const;
+---
+
+<section class="section protect" id="protect">
+  <div class="container">
+    <div class="protect-head">
+      <h2 class="h2 reveal">Let people use AI without risking client data.</h2>
+      <p class="lead reveal" style="--delay: 0.08s">
+        Data rarely leaks on purpose. Someone is in a hurry and pastes in one line too many. ClarAI checks each message
+        before it reaches an AI provider and holds the ones that contain what you’ve marked as confidential.
+      </p>
+    </div>
+
+    <div class="scene reveal" data-protect data-mode="block">
+      <p class="msg">
+        Write a friendly payment reminder to Anna Becker, born{' '}
+        <span class="secret" style="--i:0"><span class="secret-text">14.03.1986</span><span class="secret-label" aria-hidden="true">Birth date</span></span>.
+        The money goes to{' '}
+        <span class="secret" style="--i:1"><span class="secret-text">DE89 3704 0044 …</span><span class="secret-label" aria-hidden="true">IBAN</span></span>{' '}
+        by Friday.
+      </p>
+
+      <p class="status" role="status">
+        <span class="s-block"><Icon name="shield-alert" size={20} />Stopped before it was sent</span>
+        <span class="s-warn"><Icon name="alert" size={20} />Confidential data found. Send anyway?</span>
+        <span class="s-approve"><Icon name="clock" size={20} />Waiting for approval</span>
+      </p>
+
+      <fieldset class="rules">
+        <legend>You decide how strict to be</legend>
+        {
+          modes.map((m, i) => (
+            <label class="rule">
+              <input type="radio" name="protect-mode" value={m.id} checked={i === 0} />
+              <span class="rule-label">{m.label}</span>
+              <span class="rule-text">{m.text}</span>
+            </label>
+          ))
+        }
+      </fieldset>
+    </div>
+  </div>
+</section>
+
+<style>
+  .protect {
+    padding-bottom: 24px;
+  }
+  .protect-head {
+    display: grid;
+    gap: 24px;
+    align-items: end;
+  }
+  .scene {
+    margin-top: clamp(48px, 6vw, 80px);
+  }
+  .msg {
+    font-size: clamp(30px, 5.3vw, 76px);
+    font-weight: 480;
+    line-height: 1.22;
+    letter-spacing: -0.045em;
+    color: var(--text);
+  }
+
+  /* The confidential parts */
+  .secret {
+    position: relative;
+    display: inline-block;
+    white-space: nowrap;
+    line-height: 1;
+    padding: 0.06em 0.14em 0.1em;
+    border-radius: 0.1em;
+    color: var(--danger);
+    background: var(--danger-soft);
+    transition: background-color 0.3s ease;
+  }
+  .secret-label {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    padding-inline: 0.8em;
+    border-radius: inherit;
+    font-size: 0.34em;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    clip-path: inset(0 100% 0 0 round 0.3em);
+    transition: clip-path 0.6s var(--ease) calc(var(--i) * 0.14s);
+  }
+  .scene[data-mode='block'] .secret-label {
+    background: var(--bg-dark);
+    color: var(--mint-2);
+  }
+  .scene[data-mode='approve'] .secret-label {
+    background: var(--mint-2);
+    color: var(--bg-dark);
+  }
+  .scene[data-mode='block'] .secret-label,
+  .scene[data-mode='approve'] .secret-label {
+    clip-path: inset(0 0 0 0 round 0.3em);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js) .scene:not(.is-visible) .secret-label {
+      clip-path: inset(0 100% 0 0 round 0.3em);
+    }
+    .scene.is-visible .secret-label {
+      transition-delay: calc(0.35s + var(--i) * 0.14s);
+    }
+    .scene.is-touched .secret-label {
+      transition-delay: calc(var(--i) * 0.1s);
+    }
+  }
+
+  .status {
+    margin-top: clamp(28px, 3vw, 44px);
+    font-size: 18px;
+    font-weight: 560;
+    letter-spacing: -0.012em;
+  }
+  .status span {
+    display: none;
+    align-items: center;
+    gap: 10px;
+  }
+  .scene[data-mode='block'] .s-block,
+  .scene[data-mode='approve'] .s-approve {
+    display: inline-flex;
+    color: var(--accent);
+  }
+  .scene[data-mode='warn'] .s-warn {
+    display: inline-flex;
+    color: var(--danger);
+  }
+
+  .rules {
+    display: grid;
+    margin: clamp(40px, 4.4vw, 60px) 0 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+  .rules legend {
+    padding: 0 0 18px;
+    font-size: 16px;
+    color: var(--text-3);
+  }
+  .rule {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: 6px;
+    padding: 22px 24px 24px 0;
+    border-top: 2px solid var(--border-strong);
+    cursor: pointer;
+    transition: border-color 0.25s ease;
+  }
+  .rule input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .rule-label {
+    font-size: clamp(22px, 2vw, 28px);
+    font-weight: 580;
+    line-height: 1.2;
+    letter-spacing: -0.032em;
+    color: var(--text-3);
+    transition: color 0.2s ease;
+  }
+  .rule-text {
+    max-width: 27em;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--text-3);
+  }
+  .rule:hover .rule-label,
+  .rule:has(input:checked) .rule-label {
+    color: var(--text);
+  }
+  .rule:has(input:checked) {
+    border-color: var(--accent);
+  }
+  .rule:has(input:checked) .rule-text {
+    color: var(--text-2);
+  }
+  .rule:has(input:focus-visible) {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+
+  @media (min-width: 900px) {
+    .protect-head {
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: 80px;
+    }
+    .rules {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>
+
+<script>
+  const scene = document.querySelector<HTMLElement>('[data-protect]');
+  scene?.addEventListener('change', (e) => {
+    const input = e.target as HTMLInputElement;
+    if (input.name !== 'protect-mode') return;
+    scene.classList.add('is-touched');
+    scene.dataset.mode = input.value;
+  });
+</script>

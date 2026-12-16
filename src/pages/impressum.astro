@@ -1,0 +1,12 @@
+---
+import LegalPage from '../components/LegalPage.astro';
+import { site } from '../site';
+---
+
+<LegalPage title="Impressum" overline="Legal" heading="Impressum">
+  <!-- TODO: paste the legal notice (Angaben gemäß § 5 DDG) from the current site. -->
+  <p>
+    The full legal notice is being moved to this page. Until then, please contact us at
+    <a href={`mailto:${site.email}`}>{site.email}</a>.
+  </p>
+</LegalPage>

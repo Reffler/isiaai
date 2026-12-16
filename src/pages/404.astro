@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import { base } from '../site';
+---
+
+<Base title="Page not found · ClarAI by ISIaAI" description="This page doesn’t exist." noindex>
+  <section class="container missing">
+    <h1 class="h2">This page doesn’t exist.</h1>
+    <a class="btn btn--dark" href={base}>Go to the homepage</a>
+  </section>
+</Base>
+
+<style>
+  .missing {
+    display: grid;
+    align-content: center;
+    justify-items: start;
+    gap: 32px;
+    min-height: 70vh;
+    padding-block: 120px;
+  }
+</style>

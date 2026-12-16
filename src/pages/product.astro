@@ -1,0 +1,54 @@
+---
+/** The detailed product page: what a leader forwards to IT, data protection or compliance. */
+import Base from '../layouts/Base.astro';
+import AppWindow from '../components/AppWindow.astro';
+import Providers from '../components/Providers.astro';
+import HowItWorks from '../components/HowItWorks.astro';
+import VerifyDemo from '../components/VerifyDemo.astro';
+import DLP from '../components/DLP.astro';
+import Features from '../components/Features.astro';
+import Start from '../components/Start.astro';
+---
+
+<Base
+  title="Product · ClarAI by ISIaAI"
+  description="How ClarAI works in detail: prompt capture, verifiable fingerprints, data leak prevention, coaching, library and dashboard."
+>
+  <section class="product-hero">
+    <div class="container">
+      <div class="section-head reveal">
+        <h1 class="product-title">How ClarAI works.</h1>
+        <p class="lead">
+          For everyone who wants to look closer: IT, data protection, compliance and the people who’ll use it every day.
+        </p>
+      </div>
+      <div class="product-window reveal" style="--delay: 0.1s">
+        <AppWindow />
+      </div>
+      <Providers label="Captures prompts sent from the browser or a local agent to the major AI providers" />
+    </div>
+  </section>
+  <HowItWorks />
+  <VerifyDemo />
+  <DLP
+    id="dlp"
+    title="Sensitive data stays inside the company."
+    lead="With data leak prevention (DLP) switched on, ClarAI checks every outgoing message before it reaches an AI provider. If it contains data your company has marked as sensitive, like an IBAN or a birth date, the message is held and the user is told why."
+  />
+  <Features />
+  <Start />
+</Base>
+
+<style>
+  .product-hero {
+    padding-block: clamp(48px, 7vw, 96px) 0;
+  }
+  .product-title {
+    font-size: clamp(42px, 6.4vw, 76px);
+    line-height: 1.02;
+    letter-spacing: -0.042em;
+  }
+  .product-window {
+    margin-top: clamp(40px, 5vw, 64px);
+  }
+</style>

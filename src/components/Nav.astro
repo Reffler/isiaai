@@ -1,0 +1,295 @@
+---
+import Icon from './Icon.astro';
+import { base, nav, site } from '../site';
+
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+const isCurrent = (href: string) => !href.includes('#') && href === path;
+---
+
+<header class="nav" data-nav>
+  <div class="container nav-inner">
+    <a class="brand" href={`${base}`} aria-label="ISIaAI home">
+      <img src={`${base}isiaai-logo.svg`} alt="ISIaAI" width="82" height="30" />
+      <span class="brand-divider" aria-hidden="true"></span>
+      <span class="brand-product">ClarAI</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Main">
+      {
+        nav.map((item) => (
+          <a class="nav-link nav-sec" href={item.href} data-section={item.href.split('#')[1]} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="nav-actions">
+      <a class="nav-link nav-pilot" href={site.pilotUrl} target="_blank" rel="noopener">Join the pilot</a>
+      <a class="btn btn--sm" href={site.demoUrl} target="_blank" rel="noopener">
+        Book a demo
+      </a>
+      <button
+        class="nav-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label="Open menu"
+        data-nav-toggle
+      >
+        <Icon name="menu" size={22} class="icon-open" />
+        <Icon name="x" size={22} class="icon-close" />
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-menu" id="mobile-menu" data-mobile-menu>
+    <nav class="container" aria-label="Mobile">
+      {
+        nav.map((item) => (
+          <a class="mobile-link" href={item.href} data-section={item.href.split('#')[1]} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+            {item.label}
+            <Icon name="arrow-right" size={18} />
+          </a>
+        ))
+      }
+      <div class="mobile-ctas">
+        <a class="btn" href={site.demoUrl} target="_blank" rel="noopener">Book a demo</a>
+        <a class="btn btn--ghost" href={site.pilotUrl} target="_blank" rel="noopener">Join the pilot</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: #fff;
+    transition:
+      background-color 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+  /* Over a tinted hero the bar takes its colour until you scroll */
+  .nav.is-tinted:not(.is-scrolled, .is-open) {
+    background: transparent;
+  }
+  .nav.is-scrolled,
+  .nav.is-open {
+    box-shadow: 0 10px 24px -18px rgba(0, 0, 0, 0.25);
+  }
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    height: var(--nav-h);
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    flex: none;
+  }
+  .brand img {
+    height: 28px;
+    width: auto;
+  }
+  .brand-divider {
+    width: 1px;
+    height: 18px;
+    background: var(--border-strong);
+  }
+  .brand-product {
+    font-size: 15px;
+    font-weight: 560;
+    letter-spacing: -0.01em;
+    color: var(--text);
+  }
+
+  .nav-links {
+    display: none;
+    gap: 30px;
+  }
+  .nav-link {
+    position: relative;
+    font-size: 14.5px;
+    font-weight: 450;
+    color: var(--text-2);
+    transition: color 0.18s ease;
+  }
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 0;
+    height: 1px;
+    background: currentColor;
+    transition: width 0.22s var(--ease);
+  }
+  .nav-link:hover {
+    color: var(--text);
+  }
+  .nav-link:hover::after {
+    width: 100%;
+  }
+
+  /* Current section */
+  .nav-sec[aria-current] {
+    color: var(--text);
+  }
+  .mobile-link[aria-current] {
+    color: var(--accent);
+  }
+
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .nav-pilot,
+  .nav-actions .btn {
+    display: none;
+  }
+
+  .nav-toggle {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    margin-right: -8px;
+    border-radius: var(--radius);
+    color: var(--text);
+    transition: background-color 0.18s ease;
+  }
+  .nav-toggle:hover {
+    background: var(--bg-subtle);
+  }
+  .nav-toggle :global(.icon-close),
+  .nav.is-open .nav-toggle :global(.icon-open) {
+    display: none;
+  }
+  .nav.is-open .nav-toggle :global(.icon-close) {
+    display: block;
+  }
+
+  .mobile-menu {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.3s var(--ease);
+  }
+  .mobile-menu > nav {
+    overflow: hidden;
+    visibility: hidden;
+    transition: visibility 0.3s;
+  }
+  .nav.is-open .mobile-menu {
+    grid-template-rows: 1fr;
+  }
+  .nav.is-open .mobile-menu > nav {
+    visibility: visible;
+  }
+  .mobile-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  .mobile-link :global(svg) {
+    color: var(--text-3);
+  }
+  .mobile-ctas {
+    display: grid;
+    gap: 10px;
+    padding: 24px 0 28px;
+  }
+
+  @media (min-width: 640px) {
+    .nav-actions .btn {
+      display: inline-flex;
+    }
+  }
+  @media (min-width: 1120px) {
+    .nav-links {
+      display: flex;
+    }
+    .nav-pilot {
+      display: inline-block;
+    }
+    .nav-toggle,
+    .mobile-menu {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const nav = document.querySelector<HTMLElement>('[data-nav]');
+  const toggle = document.querySelector<HTMLButtonElement>('[data-nav-toggle]');
+  const menu = document.querySelector<HTMLElement>('[data-mobile-menu]');
+
+  if (nav && toggle && menu) {
+    const setOpen = (open: boolean) => {
+      nav.classList.toggle('is-open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    };
+    toggle.addEventListener('click', () => setOpen(!nav.classList.contains('is-open')));
+    menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') setOpen(false);
+    });
+
+    // Highlight the section you're in.
+    const links = [...nav.querySelectorAll<HTMLAnchorElement>('.nav-sec')];
+    const mobileLinks = [...menu.querySelectorAll<HTMLAnchorElement>('.mobile-link')];
+    const items = links
+      .map((link) => ({
+        link,
+        mobile: mobileLinks.find((m) => m.dataset.section === link.dataset.section),
+        section: document.getElementById(link.dataset.section ?? ''),
+      }))
+      .filter((i) => i.section);
+
+    nav.classList.toggle('is-tinted', !!document.querySelector('[data-nav-tint]'));
+
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      nav.classList.toggle('is-scrolled', window.scrollY > 8);
+      if (!items.length) return;
+
+      // The reading line sits a little below the header
+      const line = window.scrollY + nav.offsetHeight + window.innerHeight * 0.25;
+
+      items.forEach((item) => {
+        const start = item.section!.getBoundingClientRect().top + window.scrollY;
+        const end = start + item.section!.offsetHeight;
+        let p = (line - start) / (end - start);
+        p = Math.min(1, Math.max(0, p));
+        const active = p > 0 && p < 1;
+
+        for (const el of [item.link, item.mobile]) {
+          if (!el) continue;
+          if (active) el.setAttribute('aria-current', 'location');
+          else el.removeAttribute('aria-current');
+        }
+      });
+    };
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+  }
+</script>
